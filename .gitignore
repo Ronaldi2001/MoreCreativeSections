@@ -1,0 +1,49 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea/*
+!.idea/scopes
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+runs
+
+# datagen
+.cache/
+
+# logs and crash reports
+logs/
+*.log
+crash-reports/
+hs_err_pid*
+replay_pid*
+
+# left by the operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# leftovers of build tools
+build-logic/
+
+# secrets, should any ever be kept here
+.env
+*.jks
+
+# local copy of the mod page text
+docs/description.md
