@@ -1,0 +1,13 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/woods.png",
+  "items": [
+    "#minecraft:planks"
+  ],
+  "order": 100,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/woods.png",
+  "tab": "example_mod:tags",
+  "text_color": "#FFFFFF",
+  "title": {
+    "text": "Planks Tag"
+  }
+}

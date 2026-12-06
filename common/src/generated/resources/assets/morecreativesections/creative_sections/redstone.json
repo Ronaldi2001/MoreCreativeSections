@@ -1,0 +1,21 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/redstone.png",
+  "items": [
+    "minecraft:redstone",
+    "minecraft:redstone_torch",
+    "minecraft:redstone_block",
+    "minecraft:repeater",
+    "minecraft:comparator",
+    "minecraft:waxed_copper_bulb",
+    "minecraft:waxed_exposed_copper_bulb",
+    "minecraft:waxed_weathered_copper_bulb",
+    "minecraft:waxed_oxidized_copper_bulb",
+    "minecraft:redstone_lamp",
+    "minecraft:redstone_ore"
+  ],
+  "order": 2600,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/redstone.png",
+  "tab": "minecraft:redstone_blocks",
+  "text_color": "#FF9C8C",
+  "title": "section.morecreativesections.redstone"
+}

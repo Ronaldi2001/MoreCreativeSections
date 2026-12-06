@@ -1,0 +1,11 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/lingering_potions.png",
+  "items": [
+    "minecraft:lingering_potion"
+  ],
+  "order": 4500,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/lingering_potions.png",
+  "tab": "minecraft:food_and_drinks",
+  "text_color": "#A8C8FF",
+  "title": "section.morecreativesections.lingering_potions"
+}

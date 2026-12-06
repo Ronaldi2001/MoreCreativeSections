@@ -1,0 +1,21 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/monsters.png",
+  "items": [
+    "minecraft:breeze_spawn_egg",
+    "minecraft:cave_spider_spawn_egg",
+    "minecraft:creeper_spawn_egg",
+    "minecraft:enderman_spawn_egg",
+    "minecraft:endermite_spawn_egg",
+    "minecraft:shulker_spawn_egg",
+    "minecraft:silverfish_spawn_egg",
+    "minecraft:slime_spawn_egg",
+    "minecraft:spider_spawn_egg",
+    "minecraft:warden_spawn_egg",
+    "minecraft:witch_spawn_egg"
+  ],
+  "order": 6000,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/monsters.png",
+  "tab": "minecraft:spawn_eggs",
+  "text_color": "#FFB0B0",
+  "title": "section.morecreativesections.monsters"
+}

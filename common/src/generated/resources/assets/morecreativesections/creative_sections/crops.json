@@ -1,0 +1,25 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/crops.png",
+  "items": [
+    "minecraft:wheat_seeds",
+    "minecraft:cocoa_beans",
+    "minecraft:pumpkin_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:beetroot_seeds",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod",
+    "minecraft:glow_berries",
+    "minecraft:sweet_berries",
+    "minecraft:nether_wart",
+    "minecraft:melon",
+    "minecraft:pumpkin",
+    "minecraft:carved_pumpkin",
+    "minecraft:jack_o_lantern",
+    "minecraft:hay_block"
+  ],
+  "order": 1600,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/crops.png",
+  "tab": "minecraft:natural_blocks",
+  "text_color": "#FFDD70",
+  "title": "section.morecreativesections.crops"
+}

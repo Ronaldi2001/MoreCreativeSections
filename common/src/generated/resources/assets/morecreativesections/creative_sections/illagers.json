@@ -1,0 +1,15 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/illagers.png",
+  "items": [
+    "minecraft:evoker_spawn_egg",
+    "minecraft:pillager_spawn_egg",
+    "minecraft:ravager_spawn_egg",
+    "minecraft:vex_spawn_egg",
+    "minecraft:vindicator_spawn_egg"
+  ],
+  "order": 6100,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/illagers.png",
+  "tab": "minecraft:spawn_eggs",
+  "text_color": "#E0E4EA",
+  "title": "section.morecreativesections.illagers"
+}

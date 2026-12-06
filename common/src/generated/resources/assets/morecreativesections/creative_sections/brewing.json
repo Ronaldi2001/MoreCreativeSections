@@ -1,0 +1,27 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/brewing.png",
+  "items": [
+    "minecraft:nether_wart",
+    "minecraft:redstone",
+    "minecraft:glowstone_dust",
+    "minecraft:gunpowder",
+    "minecraft:dragon_breath",
+    "minecraft:fermented_spider_eye",
+    "minecraft:blaze_powder",
+    "minecraft:sugar",
+    "minecraft:rabbit_foot",
+    "minecraft:glistering_melon_slice",
+    "minecraft:spider_eye",
+    "minecraft:pufferfish",
+    "minecraft:magma_cream",
+    "minecraft:golden_carrot",
+    "minecraft:ghast_tear",
+    "minecraft:turtle_helmet",
+    "minecraft:phantom_membrane"
+  ],
+  "order": 5000,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/brewing.png",
+  "tab": "minecraft:ingredients",
+  "text_color": "#C8FFB0",
+  "title": "section.morecreativesections.brewing"
+}

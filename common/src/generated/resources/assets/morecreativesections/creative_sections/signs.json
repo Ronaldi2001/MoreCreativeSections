@@ -1,0 +1,32 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/signs.png",
+  "items": [
+    "minecraft:oak_sign",
+    "minecraft:oak_hanging_sign",
+    "minecraft:spruce_sign",
+    "minecraft:spruce_hanging_sign",
+    "minecraft:birch_sign",
+    "minecraft:birch_hanging_sign",
+    "minecraft:jungle_sign",
+    "minecraft:jungle_hanging_sign",
+    "minecraft:acacia_sign",
+    "minecraft:acacia_hanging_sign",
+    "minecraft:dark_oak_sign",
+    "minecraft:dark_oak_hanging_sign",
+    "minecraft:mangrove_sign",
+    "minecraft:mangrove_hanging_sign",
+    "minecraft:cherry_sign",
+    "minecraft:cherry_hanging_sign",
+    "minecraft:bamboo_sign",
+    "minecraft:bamboo_hanging_sign",
+    "minecraft:crimson_sign",
+    "minecraft:crimson_hanging_sign",
+    "minecraft:warped_sign",
+    "minecraft:warped_hanging_sign"
+  ],
+  "order": 2100,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/signs.png",
+  "tab": "minecraft:functional_blocks",
+  "text_color": "#FFD9A0",
+  "title": "section.morecreativesections.signs"
+}

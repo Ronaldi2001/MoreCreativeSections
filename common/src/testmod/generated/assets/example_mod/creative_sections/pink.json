@@ -1,0 +1,13 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/decoration.png",
+  "items": [
+    "minecraft:cherry_planks"
+  ],
+  "order": 300,
+  "row_texture": "morecreativesections:textures/gui/creative_rows/decoration.png",
+  "tab": "example_mod:tags",
+  "text_color": "#FFFFFF",
+  "title": {
+    "text": "Just Cherry"
+  }
+}

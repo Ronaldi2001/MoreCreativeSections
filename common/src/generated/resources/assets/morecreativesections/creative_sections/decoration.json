@@ -1,0 +1,20 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/decoration.png",
+  "items": [
+    "minecraft:flower_pot",
+    "minecraft:decorated_pot",
+    "minecraft:armor_stand",
+    "minecraft:item_frame",
+    "minecraft:glow_item_frame",
+    "minecraft:painting",
+    "minecraft:bookshelf",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:lectern",
+    "minecraft:tinted_glass"
+  ],
+  "order": 2000,
+  "row_texture": "morecreativesections:textures/gui/creative_rows/decoration.png",
+  "tab": "minecraft:functional_blocks",
+  "text_color": "#FFB0D0",
+  "title": "section.morecreativesections.decoration"
+}

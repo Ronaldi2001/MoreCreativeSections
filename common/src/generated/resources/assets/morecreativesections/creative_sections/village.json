@@ -1,0 +1,15 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/village.png",
+  "items": [
+    "minecraft:allay_spawn_egg",
+    "minecraft:villager_spawn_egg",
+    "minecraft:wandering_trader_spawn_egg",
+    "minecraft:iron_golem_spawn_egg",
+    "minecraft:snow_golem_spawn_egg"
+  ],
+  "order": 5500,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/village.png",
+  "tab": "minecraft:spawn_eggs",
+  "text_color": "#C8E0FF",
+  "title": "section.morecreativesections.village"
+}

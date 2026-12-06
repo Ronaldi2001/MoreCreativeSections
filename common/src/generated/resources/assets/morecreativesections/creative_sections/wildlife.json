@@ -1,0 +1,20 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/wildlife.png",
+  "items": [
+    "minecraft:armadillo_spawn_egg",
+    "minecraft:bat_spawn_egg",
+    "minecraft:cat_spawn_egg",
+    "minecraft:fox_spawn_egg",
+    "minecraft:frog_spawn_egg",
+    "minecraft:ocelot_spawn_egg",
+    "minecraft:panda_spawn_egg",
+    "minecraft:parrot_spawn_egg",
+    "minecraft:polar_bear_spawn_egg",
+    "minecraft:wolf_spawn_egg"
+  ],
+  "order": 5700,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/wildlife.png",
+  "tab": "minecraft:spawn_eggs",
+  "text_color": "#FFE0B0",
+  "title": "section.morecreativesections.wildlife"
+}

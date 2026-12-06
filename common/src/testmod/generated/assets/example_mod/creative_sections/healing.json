@@ -1,0 +1,20 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/brewing.png",
+  "items": [
+    {
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:healing"
+        }
+      },
+      "id": "minecraft:potion"
+    }
+  ],
+  "order": 300,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/brewing.png",
+  "tab": "example_mod:energy",
+  "text_color": "#FFFFFF",
+  "title": {
+    "text": "Healing Only"
+  }
+}

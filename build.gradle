@@ -1,0 +1,23 @@
+plugins {
+    // see https://fabricmc.net/develop/ for new versions
+    id 'fabric-loom' version '1.8-SNAPSHOT' apply false
+    // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
+    id 'net.neoforged.moddev' version '2.0.49-beta' apply false
+}
+
+// Datagen runs through Fabric, and what it writes is used by every loader
+tasks.register('sectionDatagen') {
+    group = 'datagen'
+    description = "Writes vanilla's section files, for every loader."
+    dependsOn ':fabric:runSectionDatagen'
+}
+tasks.register('testmodDatagen') {
+    group = 'datagen'
+    description = "Writes the test mod's section files, for every loader."
+    dependsOn ':fabric:runTestmodDatagen'
+}
+tasks.register('allDatagen') {
+    group = 'datagen'
+    description = 'Runs all datagen.'
+    dependsOn 'sectionDatagen', 'testmodDatagen'
+}

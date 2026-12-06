@@ -1,0 +1,17 @@
+{
+  "header": "example_mod:textures/gui/creative_sections/example1.png",
+  "items": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:amethyst_shard",
+    "minecraft:lapis_lazuli",
+    "minecraft:quartz"
+  ],
+  "order": 100,
+  "row_texture": "example_mod:textures/gui/creative_rows/example1.png",
+  "tab": "example_mod:gadgets",
+  "text_color": "#8CF0F0",
+  "title": {
+    "text": "Gems"
+  }
+}

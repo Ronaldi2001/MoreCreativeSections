@@ -1,0 +1,30 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/utilities.png",
+  "items": [
+    "minecraft:fishing_rod",
+    "minecraft:flint_and_steel",
+    "minecraft:fire_charge",
+    "minecraft:bone_meal",
+    "minecraft:shears",
+    "minecraft:brush",
+    "minecraft:name_tag",
+    "minecraft:lead",
+    "minecraft:bundle",
+    "minecraft:compass",
+    "minecraft:recovery_compass",
+    "minecraft:clock",
+    "minecraft:spyglass",
+    "minecraft:map",
+    "minecraft:writable_book",
+    "minecraft:wind_charge",
+    "minecraft:ender_pearl",
+    "minecraft:ender_eye",
+    "minecraft:elytra",
+    "minecraft:firework_rocket"
+  ],
+  "order": 3200,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/utilities.png",
+  "tab": "minecraft:tools_and_utilities",
+  "text_color": "#B9F27C",
+  "title": "section.morecreativesections.utilities"
+}

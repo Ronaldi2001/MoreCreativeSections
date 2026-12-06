@@ -1,0 +1,29 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/inputs.png",
+  "items": [
+    "minecraft:target",
+    "minecraft:lever",
+    "minecraft:oak_button",
+    "minecraft:stone_button",
+    "minecraft:oak_pressure_plate",
+    "minecraft:stone_pressure_plate",
+    "minecraft:light_weighted_pressure_plate",
+    "minecraft:heavy_weighted_pressure_plate",
+    "minecraft:sculk_sensor",
+    "minecraft:calibrated_sculk_sensor",
+    "minecraft:sculk_shrieker",
+    "minecraft:amethyst_block",
+    "minecraft:white_wool",
+    "minecraft:tripwire_hook",
+    "minecraft:string",
+    "minecraft:lectern",
+    "minecraft:daylight_detector",
+    "minecraft:lightning_rod",
+    "minecraft:observer"
+  ],
+  "order": 2700,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/inputs.png",
+  "tab": "minecraft:redstone_blocks",
+  "text_color": "#9AF0E0",
+  "title": "section.morecreativesections.inputs"
+}

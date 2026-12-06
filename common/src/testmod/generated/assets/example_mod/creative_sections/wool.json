@@ -1,0 +1,13 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/wool.png",
+  "items": [
+    "#minecraft:wool"
+  ],
+  "order": 200,
+  "row_texture": "morecreativesections:textures/gui/creative_rows/wool.png",
+  "tab": "example_mod:tags",
+  "text_color": "#FFFFFF",
+  "title": {
+    "text": "Wool Tag"
+  }
+}

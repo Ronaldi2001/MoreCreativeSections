@@ -1,0 +1,12 @@
+{
+    "schemaVersion": 1,
+    "id": "morecreativesections_datagen",
+    "version": "1.0.0",
+    "name": "More Creative Sections Datagen",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-datagen": [
+            "me.ronaldi2001.morecreativesections.datagen.SectionDatagen"
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/nether_mobs.png",
+  "items": [
+    "minecraft:blaze_spawn_egg",
+    "minecraft:ghast_spawn_egg",
+    "minecraft:hoglin_spawn_egg",
+    "minecraft:magma_cube_spawn_egg",
+    "minecraft:piglin_spawn_egg",
+    "minecraft:piglin_brute_spawn_egg",
+    "minecraft:strider_spawn_egg",
+    "minecraft:wither_skeleton_spawn_egg",
+    "minecraft:zoglin_spawn_egg",
+    "minecraft:zombified_piglin_spawn_egg"
+  ],
+  "order": 6200,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/nether_mobs.png",
+  "tab": "minecraft:spawn_eggs",
+  "text_color": "#FFC080",
+  "title": "section.morecreativesections.nether_mobs"
+}

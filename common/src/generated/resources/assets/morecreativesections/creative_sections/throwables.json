@@ -1,0 +1,16 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/throwables.png",
+  "items": [
+    "minecraft:totem_of_undying",
+    "minecraft:tnt",
+    "minecraft:end_crystal",
+    "minecraft:snowball",
+    "minecraft:egg",
+    "minecraft:wind_charge"
+  ],
+  "order": 3900,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/throwables.png",
+  "tab": "minecraft:combat",
+  "text_color": "#FFE066",
+  "title": "section.morecreativesections.throwables"
+}

@@ -1,0 +1,17 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/infested.png",
+  "items": [
+    "minecraft:infested_stone",
+    "minecraft:infested_cobblestone",
+    "minecraft:infested_stone_bricks",
+    "minecraft:infested_mossy_stone_bricks",
+    "minecraft:infested_cracked_stone_bricks",
+    "minecraft:infested_chiseled_stone_bricks",
+    "minecraft:infested_deepslate"
+  ],
+  "order": 2500,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/infested.png",
+  "tab": "minecraft:functional_blocks",
+  "text_color": "#D5DDE8",
+  "title": "section.morecreativesections.infested"
+}

@@ -1,0 +1,10 @@
+{
+  "order": 1000,
+  "tabs": [
+    "example_mod:gadgets",
+    "example_mod:energy"
+  ],
+  "title": {
+    "text": "Examples"
+  }
+}

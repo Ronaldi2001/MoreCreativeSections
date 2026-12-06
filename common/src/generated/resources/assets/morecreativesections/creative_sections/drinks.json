@@ -1,0 +1,14 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/drinks.png",
+  "items": [
+    "minecraft:milk_bucket",
+    "minecraft:honey_bottle",
+    "minecraft:ominous_bottle",
+    "minecraft:potion"
+  ],
+  "order": 4300,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/drinks.png",
+  "tab": "minecraft:food_and_drinks",
+  "text_color": "#B0F0F4",
+  "title": "section.morecreativesections.drinks"
+}

@@ -1,0 +1,11 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/enchanted_books.png",
+  "items": [
+    "minecraft:enchanted_book"
+  ],
+  "order": 5400,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/enchanted_books.png",
+  "tab": "minecraft:ingredients",
+  "text_color": "#E8C0FF",
+  "title": "section.morecreativesections.enchanted_books"
+}

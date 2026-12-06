@@ -1,0 +1,14 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/mechanisms.png",
+  "items": [
+    "minecraft:redstone_block",
+    "minecraft:copper_block"
+  ],
+  "order": 100,
+  "slot_texture": "example_mod:textures/gui/creative_slots/example1.png",
+  "tab": "example_mod:energy",
+  "text_color": "#FFFFFF",
+  "title": {
+    "text": "Other Batteries"
+  }
+}

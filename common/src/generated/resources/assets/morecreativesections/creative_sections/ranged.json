@@ -1,0 +1,16 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/ranged.png",
+  "items": [
+    "minecraft:bow",
+    "minecraft:crossbow",
+    "minecraft:firework_rocket",
+    "minecraft:arrow",
+    "minecraft:spectral_arrow",
+    "minecraft:tipped_arrow"
+  ],
+  "order": 3800,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/ranged.png",
+  "tab": "minecraft:combat",
+  "text_color": "#B9F27C",
+  "title": "section.morecreativesections.ranged"
+}

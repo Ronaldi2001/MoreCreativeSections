@@ -1,0 +1,24 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/produce.png",
+  "items": [
+    "minecraft:apple",
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:melon_slice",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:chorus_fruit",
+    "minecraft:carrot",
+    "minecraft:golden_carrot",
+    "minecraft:potato",
+    "minecraft:baked_potato",
+    "minecraft:poisonous_potato",
+    "minecraft:beetroot",
+    "minecraft:dried_kelp"
+  ],
+  "order": 4000,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/produce.png",
+  "tab": "minecraft:food_and_drinks",
+  "text_color": "#D6FF9C",
+  "title": "section.morecreativesections.produce"
+}

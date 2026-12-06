@@ -1,0 +1,11 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/splash_potions.png",
+  "items": [
+    "minecraft:splash_potion"
+  ],
+  "order": 4400,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/splash_potions.png",
+  "tab": "minecraft:food_and_drinks",
+  "text_color": "#F4B8FF",
+  "title": "section.morecreativesections.splash_potions"
+}

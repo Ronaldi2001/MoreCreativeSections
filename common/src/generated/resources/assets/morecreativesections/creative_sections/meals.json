@@ -1,0 +1,18 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/meals.png",
+  "items": [
+    "minecraft:bread",
+    "minecraft:cookie",
+    "minecraft:cake",
+    "minecraft:pumpkin_pie",
+    "minecraft:mushroom_stew",
+    "minecraft:beetroot_soup",
+    "minecraft:rabbit_stew",
+    "minecraft:suspicious_stew"
+  ],
+  "order": 4200,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/meals.png",
+  "tab": "minecraft:food_and_drinks",
+  "text_color": "#FFE6B0",
+  "title": "section.morecreativesections.meals"
+}

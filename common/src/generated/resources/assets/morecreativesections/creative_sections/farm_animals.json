@@ -1,0 +1,25 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/farm_animals.png",
+  "items": [
+    "minecraft:bee_spawn_egg",
+    "minecraft:camel_spawn_egg",
+    "minecraft:chicken_spawn_egg",
+    "minecraft:cow_spawn_egg",
+    "minecraft:donkey_spawn_egg",
+    "minecraft:goat_spawn_egg",
+    "minecraft:horse_spawn_egg",
+    "minecraft:llama_spawn_egg",
+    "minecraft:mooshroom_spawn_egg",
+    "minecraft:mule_spawn_egg",
+    "minecraft:pig_spawn_egg",
+    "minecraft:rabbit_spawn_egg",
+    "minecraft:sheep_spawn_egg",
+    "minecraft:sniffer_spawn_egg",
+    "minecraft:trader_llama_spawn_egg"
+  ],
+  "order": 5600,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/farm_animals.png",
+  "tab": "minecraft:spawn_eggs",
+  "text_color": "#E8FFB0",
+  "title": "section.morecreativesections.farm_animals"
+}

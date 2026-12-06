@@ -1,0 +1,64 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+}
+
+// The test mod, which only development uses and which never goes into the jar. Most of it is shared, in the common project.
+sourceSets {
+    create('testmod') {
+        java.srcDir project(':common').file('src/testmod/java')
+        resources.srcDir project(':common').file('src/testmod/resources')
+        resources.srcDir project(':common').file('src/testmod/generated')
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+// Keeps it compiling, as nothing else in a build would notice if it broke.
+tasks.named('check') {
+    dependsOn 'testmodClasses'
+}
+
+neoForge {
+    version = neoforge_version
+    addModdingDependenciesTo sourceSets.testmod
+    // Automatically enable neoforge AccessTransformers if the file exists
+    def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists()) {
+        accessTransformers.from(at.absolutePath)
+    }
+    parchment {
+        minecraftVersion = parchment_minecraft
+        mappingsVersion = parchment_version
+    }
+    runs {
+        configureEach {
+            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+            disableIdeRun() // The IDE's run configurations are the ones in .run
+        }
+        client {
+            client()
+        }
+        data {
+            data()
+
+            // DataGen can be run by - "./gradlew :neoforge:runData" in Terminal.
+            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+
+        }
+        server {
+            server()
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        example_mod {
+            sourceSet sourceSets.testmod
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }

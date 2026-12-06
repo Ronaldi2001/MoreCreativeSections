@@ -1,0 +1,20 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/undead.png",
+  "items": [
+    "minecraft:bogged_spawn_egg",
+    "minecraft:drowned_spawn_egg",
+    "minecraft:husk_spawn_egg",
+    "minecraft:phantom_spawn_egg",
+    "minecraft:skeleton_spawn_egg",
+    "minecraft:skeleton_horse_spawn_egg",
+    "minecraft:stray_spawn_egg",
+    "minecraft:zombie_spawn_egg",
+    "minecraft:zombie_horse_spawn_egg",
+    "minecraft:zombie_villager_spawn_egg"
+  ],
+  "order": 5900,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/undead.png",
+  "tab": "minecraft:spawn_eggs",
+  "text_color": "#C8F0C0",
+  "title": "section.morecreativesections.undead"
+}

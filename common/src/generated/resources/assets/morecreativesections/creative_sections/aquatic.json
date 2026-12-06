@@ -1,0 +1,22 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/aquatic.png",
+  "items": [
+    "minecraft:axolotl_spawn_egg",
+    "minecraft:cod_spawn_egg",
+    "minecraft:dolphin_spawn_egg",
+    "minecraft:elder_guardian_spawn_egg",
+    "minecraft:glow_squid_spawn_egg",
+    "minecraft:guardian_spawn_egg",
+    "minecraft:pufferfish_spawn_egg",
+    "minecraft:salmon_spawn_egg",
+    "minecraft:squid_spawn_egg",
+    "minecraft:tadpole_spawn_egg",
+    "minecraft:tropical_fish_spawn_egg",
+    "minecraft:turtle_spawn_egg"
+  ],
+  "order": 5800,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/aquatic.png",
+  "tab": "minecraft:spawn_eggs",
+  "text_color": "#A8E4FF",
+  "title": "section.morecreativesections.aquatic"
+}

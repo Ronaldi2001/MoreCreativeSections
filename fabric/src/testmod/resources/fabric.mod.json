@@ -1,0 +1,19 @@
+{
+    "schemaVersion": 1,
+    "id": "example_mod",
+    "version": "1.0.0",
+    "name": "Example Mod (More Creative Sections testing)",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "example.mod.fabric.ExampleFabric"
+        ],
+        "fabric-datagen": [
+            "example.mod.ExampleDatagen"
+        ]
+    },
+    "depends": {
+        "morecreativesections": "*",
+        "fabric-api": "*"
+    }
+}

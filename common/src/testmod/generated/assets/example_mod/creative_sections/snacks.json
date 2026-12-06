@@ -1,0 +1,19 @@
+{
+  "animate_background_on_hover": true,
+  "animate_on_hover": true,
+  "header": "example_mod:textures/gui/creative_sections/example2.png",
+  "items": [
+    "minecraft:cookie",
+    "minecraft:cake",
+    "minecraft:pumpkin_pie",
+    "minecraft:bread"
+  ],
+  "order": 300,
+  "row_texture": "example_mod:textures/gui/creative_rows/example2.png",
+  "sticky": false,
+  "tab": "example_mod:gadgets",
+  "text_color": "#FFE6B0",
+  "title": {
+    "text": "Snacks"
+  }
+}

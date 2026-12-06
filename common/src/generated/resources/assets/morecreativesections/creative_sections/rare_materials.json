@@ -1,0 +1,28 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/rare_materials.png",
+  "items": [
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_crystals",
+    "minecraft:nautilus_shell",
+    "minecraft:heart_of_the_sea",
+    "minecraft:fire_charge",
+    "minecraft:blaze_rod",
+    "minecraft:breeze_rod",
+    "minecraft:heavy_core",
+    "minecraft:nether_star",
+    "minecraft:ender_pearl",
+    "minecraft:ender_eye",
+    "minecraft:shulker_shell",
+    "minecraft:popped_chorus_fruit",
+    "minecraft:echo_shard",
+    "minecraft:disc_fragment_5",
+    "minecraft:experience_bottle",
+    "minecraft:trial_key",
+    "minecraft:ominous_trial_key"
+  ],
+  "order": 4800,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/rare_materials.png",
+  "tab": "minecraft:ingredients",
+  "text_color": "#FFF59C",
+  "title": "section.morecreativesections.rare_materials"
+}

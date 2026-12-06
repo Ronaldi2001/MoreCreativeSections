@@ -1,0 +1,26 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/dyes.png",
+  "items": [
+    "minecraft:white_dye",
+    "minecraft:light_gray_dye",
+    "minecraft:gray_dye",
+    "minecraft:black_dye",
+    "minecraft:brown_dye",
+    "minecraft:red_dye",
+    "minecraft:orange_dye",
+    "minecraft:yellow_dye",
+    "minecraft:lime_dye",
+    "minecraft:green_dye",
+    "minecraft:cyan_dye",
+    "minecraft:light_blue_dye",
+    "minecraft:blue_dye",
+    "minecraft:purple_dye",
+    "minecraft:magenta_dye",
+    "minecraft:pink_dye"
+  ],
+  "order": 4900,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/dyes.png",
+  "tab": "minecraft:ingredients",
+  "text_color": "#FFFFFF",
+  "title": "section.morecreativesections.dyes"
+}

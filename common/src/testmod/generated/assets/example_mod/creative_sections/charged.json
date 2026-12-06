@@ -1,0 +1,24 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/lighting.png",
+  "items": [
+    {
+      "components": {
+        "example_mod:energy": 100000
+      },
+      "id": "minecraft:redstone_block"
+    },
+    {
+      "components": {
+        "example_mod:energy": 100000
+      },
+      "id": "minecraft:copper_block"
+    }
+  ],
+  "order": 200,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/redstone.png",
+  "tab": "example_mod:energy",
+  "text_color": "#FFFFFF",
+  "title": {
+    "text": "Charged"
+  }
+}

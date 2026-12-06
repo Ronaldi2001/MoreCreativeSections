@@ -1,0 +1,28 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/minerals.png",
+  "items": [
+    "minecraft:coal",
+    "minecraft:charcoal",
+    "minecraft:raw_iron",
+    "minecraft:raw_copper",
+    "minecraft:raw_gold",
+    "minecraft:emerald",
+    "minecraft:lapis_lazuli",
+    "minecraft:diamond",
+    "minecraft:ancient_debris",
+    "minecraft:quartz",
+    "minecraft:amethyst_shard",
+    "minecraft:iron_nugget",
+    "minecraft:gold_nugget",
+    "minecraft:iron_ingot",
+    "minecraft:copper_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:netherite_scrap",
+    "minecraft:netherite_ingot"
+  ],
+  "order": 4600,
+  "slot_texture": "morecreativesections:textures/gui/creative_slots/minerals.png",
+  "tab": "minecraft:ingredients",
+  "text_color": "#E0F4FF",
+  "title": "section.morecreativesections.minerals"
+}

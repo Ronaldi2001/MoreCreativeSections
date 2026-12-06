@@ -1,0 +1,21 @@
+{
+  "header": "morecreativesections:textures/gui/creative_sections/buckets.png",
+  "items": [
+    "minecraft:bucket",
+    "minecraft:water_bucket",
+    "minecraft:cod_bucket",
+    "minecraft:salmon_bucket",
+    "minecraft:tropical_fish_bucket",
+    "minecraft:pufferfish_bucket",
+    "minecraft:axolotl_bucket",
+    "minecraft:tadpole_bucket",
+    "minecraft:lava_bucket",
+    "minecraft:powder_snow_bucket",
+    "minecraft:milk_bucket"
+  ],
+  "order": 3100,
+  "row_texture": "morecreativesections:textures/gui/creative_rows/buckets.png",
+  "tab": "minecraft:tools_and_utilities",
+  "text_color": "#E0E4EA",
+  "title": "section.morecreativesections.buckets"
+}

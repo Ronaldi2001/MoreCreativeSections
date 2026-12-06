@@ -1,0 +1,18 @@
+{
+  "animate_background_on_hover": true,
+  "foldable": false,
+  "header": "example_mod:textures/gui/creative_sections/example1.png",
+  "items": [
+    "minecraft:compass",
+    "minecraft:clock",
+    "minecraft:spyglass",
+    "minecraft:recovery_compass"
+  ],
+  "order": 200,
+  "slot_texture": "example_mod:textures/gui/creative_slots/example2.png",
+  "tab": "example_mod:gadgets",
+  "text_color": "#B9F27C",
+  "title": {
+    "text": "Gizmos"
+  }
+}
