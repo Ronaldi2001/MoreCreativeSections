@@ -12,7 +12,7 @@
     "minecraft:zombie_horse_spawn_egg",
     "minecraft:zombie_villager_spawn_egg"
   ],
-  "order": 5900,
+  "order": 5800,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/undead.png",
   "tab": "minecraft:spawn_eggs",
   "text_color": "#C8F0C0",

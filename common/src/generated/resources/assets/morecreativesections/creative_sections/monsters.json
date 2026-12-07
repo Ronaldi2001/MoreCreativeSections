@@ -13,7 +13,7 @@
     "minecraft:warden_spawn_egg",
     "minecraft:witch_spawn_egg"
   ],
-  "order": 6000,
+  "order": 5900,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/monsters.png",
   "tab": "minecraft:spawn_eggs",
   "text_color": "#FFB0B0",

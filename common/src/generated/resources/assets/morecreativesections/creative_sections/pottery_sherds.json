@@ -25,7 +25,7 @@
     "minecraft:skull_pottery_sherd",
     "minecraft:snort_pottery_sherd"
   ],
-  "order": 5200,
+  "order": 5100,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/pottery_sherds.png",
   "tab": "minecraft:ingredients",
   "text_color": "#FFC4A0",

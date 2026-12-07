@@ -10,7 +10,7 @@
     "minecraft:flow_banner_pattern",
     "minecraft:guster_banner_pattern"
   ],
-  "order": 5100,
+  "order": 5000,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/banner_patterns.png",
   "tab": "minecraft:ingredients",
   "text_color": "#FFC8C0",

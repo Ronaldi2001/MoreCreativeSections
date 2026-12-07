@@ -14,7 +14,7 @@
     "minecraft:tropical_fish_spawn_egg",
     "minecraft:turtle_spawn_egg"
   ],
-  "order": 5800,
+  "order": 5700,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/aquatic.png",
   "tab": "minecraft:spawn_eggs",
   "text_color": "#A8E4FF",

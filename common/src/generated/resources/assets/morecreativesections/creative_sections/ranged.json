@@ -8,7 +8,7 @@
     "minecraft:spectral_arrow",
     "minecraft:tipped_arrow"
   ],
-  "order": 3800,
+  "order": 3700,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/ranged.png",
   "tab": "minecraft:combat",
   "text_color": "#B9F27C",

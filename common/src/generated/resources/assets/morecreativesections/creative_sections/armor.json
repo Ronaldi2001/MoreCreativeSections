@@ -25,7 +25,12 @@
     "minecraft:netherite_chestplate",
     "minecraft:netherite_leggings",
     "minecraft:netherite_boots",
-    "minecraft:turtle_helmet"
+    "minecraft:turtle_helmet",
+    "minecraft:leather_horse_armor",
+    "minecraft:iron_horse_armor",
+    "minecraft:golden_horse_armor",
+    "minecraft:diamond_horse_armor",
+    "minecraft:wolf_armor"
   ],
   "order": 3600,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/armor.png",

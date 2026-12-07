@@ -18,7 +18,7 @@
     "minecraft:magenta_dye",
     "minecraft:pink_dye"
   ],
-  "order": 4900,
+  "order": 4800,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/dyes.png",
   "tab": "minecraft:ingredients",
   "text_color": "#FFFFFF",

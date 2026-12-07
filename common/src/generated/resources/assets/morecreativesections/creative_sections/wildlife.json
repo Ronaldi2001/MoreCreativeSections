@@ -12,7 +12,7 @@
     "minecraft:polar_bear_spawn_egg",
     "minecraft:wolf_spawn_egg"
   ],
-  "order": 5700,
+  "order": 5600,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/wildlife.png",
   "tab": "minecraft:spawn_eggs",
   "text_color": "#FFE0B0",

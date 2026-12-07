@@ -7,7 +7,7 @@
     "minecraft:iron_golem_spawn_egg",
     "minecraft:snow_golem_spawn_egg"
   ],
-  "order": 5500,
+  "order": 5400,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/village.png",
   "tab": "minecraft:spawn_eggs",
   "text_color": "#C8E0FF",

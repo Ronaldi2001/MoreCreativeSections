@@ -6,7 +6,7 @@
     "minecraft:ominous_bottle",
     "minecraft:potion"
   ],
-  "order": 4300,
+  "order": 4200,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/drinks.png",
   "tab": "minecraft:food_and_drinks",
   "text_color": "#B0F0F4",

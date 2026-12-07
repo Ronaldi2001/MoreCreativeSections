@@ -20,7 +20,7 @@
     "minecraft:trial_key",
     "minecraft:ominous_trial_key"
   ],
-  "order": 4800,
+  "order": 4700,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/rare_materials.png",
   "tab": "minecraft:ingredients",
   "text_color": "#FFF59C",

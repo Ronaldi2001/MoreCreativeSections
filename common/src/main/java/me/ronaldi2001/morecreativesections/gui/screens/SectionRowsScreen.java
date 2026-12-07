@@ -50,7 +50,7 @@ class SectionRowsScreen extends Screen {
     private static final int BIG_STEP = 5;
     // The views show this picture, as the creative inventory does for most of its tabs. Resource packs replace it.
     private static final ResourceLocation PICTURE =
-            ResourceLocation.withDefaultNamespace("textures/gui/container/creative_inventory/tab_items.png");
+            new ResourceLocation("textures/gui/container/creative_inventory/tab_items.png");
     private static final int COPIED_ROW_COLOR = 0x60FF3030;
     // The zoomed view is three rows tall: the first row of slots of the grid, the row which is copied, and the last row
     // of slots. Where those rows are in the picture, so it can be seen how the copied row sits between them.

@@ -20,7 +20,7 @@
     "minecraft:netherite_scrap",
     "minecraft:netherite_ingot"
   ],
-  "order": 4600,
+  "order": 4500,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/minerals.png",
   "tab": "minecraft:ingredients",
   "text_color": "#E0F4FF",

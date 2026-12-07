@@ -28,10 +28,10 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
     private static final int GROOVE_HEIGHT = 112;
     private static final int GROOVE_END = 8;
     private static final ResourceLocation GROOVE_TEXTURE =
-            ResourceLocation.withDefaultNamespace("textures/gui/container/creative_inventory/tab_items.png");
-    private static final ResourceLocation SCROLLER = ResourceLocation.withDefaultNamespace("container/creative_inventory/scroller");
+            new ResourceLocation("textures/gui/container/creative_inventory/tab_items.png");
+    private static final ResourceLocation SCROLLER = new ResourceLocation("container/creative_inventory/scroller");
     private static final ResourceLocation SCROLLER_DISABLED =
-            ResourceLocation.withDefaultNamespace("container/creative_inventory/scroller_disabled");
+            new ResourceLocation("container/creative_inventory/scroller_disabled");
 
     private final Scrollbar scrollbar;
     private boolean draggingScroller;

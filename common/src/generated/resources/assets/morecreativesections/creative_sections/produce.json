@@ -16,7 +16,7 @@
     "minecraft:beetroot",
     "minecraft:dried_kelp"
   ],
-  "order": 4000,
+  "order": 3900,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/produce.png",
   "tab": "minecraft:food_and_drinks",
   "text_color": "#D6FF9C",

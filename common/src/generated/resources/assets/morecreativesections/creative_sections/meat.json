@@ -20,7 +20,7 @@
     "minecraft:rotten_flesh",
     "minecraft:spider_eye"
   ],
-  "order": 4100,
+  "order": 4000,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/meat.png",
   "tab": "minecraft:food_and_drinks",
   "text_color": "#FFB4A0",

@@ -115,7 +115,7 @@ public class FoldArrow {
 
     private static ResourceLocation sprite(String name) {
 
-        return ResourceLocation.withDefaultNamespace("transferable_list/" + name);
+        return new ResourceLocation("transferable_list/" + name);
     }
 
     // Where the middle of the arrow is, and the box of whole units around it.

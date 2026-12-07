@@ -20,7 +20,7 @@ public final class ExampleMod {
 
     public static ResourceLocation id(String path) {
 
-        return ResourceLocation.fromNamespaceAndPath(ID, path);
+        return new ResourceLocation(ID, path);
     }
 
     // A texture of this mod's own.
@@ -32,19 +32,19 @@ public final class ExampleMod {
     // One of the headers More Creative Sections comes with.
     public static ResourceLocation header(String name) {
 
-        return ResourceLocation.fromNamespaceAndPath("morecreativesections", "textures/gui/creative_sections/" + name + ".png");
+        return new ResourceLocation("morecreativesections", "textures/gui/creative_sections/" + name + ".png");
     }
 
     // One of the row textures More Creative Sections comes with.
     public static ResourceLocation row(String name) {
 
-        return ResourceLocation.fromNamespaceAndPath("morecreativesections", "textures/gui/creative_rows/" + name + ".png");
+        return new ResourceLocation("morecreativesections", "textures/gui/creative_rows/" + name + ".png");
     }
 
     // One of the slot textures More Creative Sections comes with.
     public static ResourceLocation slot(String name) {
 
-        return ResourceLocation.fromNamespaceAndPath("morecreativesections", "textures/gui/creative_slots/" + name + ".png");
+        return new ResourceLocation("morecreativesections", "textures/gui/creative_slots/" + name + ".png");
     }
 
     public static void registerComponents(BiConsumer<ResourceLocation, DataComponentType<?>> registry) {

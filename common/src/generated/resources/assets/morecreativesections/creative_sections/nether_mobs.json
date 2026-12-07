@@ -12,7 +12,7 @@
     "minecraft:zoglin_spawn_egg",
     "minecraft:zombified_piglin_spawn_egg"
   ],
-  "order": 6200,
+  "order": 6100,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/nether_mobs.png",
   "tab": "minecraft:spawn_eggs",
   "text_color": "#FFC080",

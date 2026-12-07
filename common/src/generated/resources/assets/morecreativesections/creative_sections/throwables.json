@@ -8,7 +8,7 @@
     "minecraft:egg",
     "minecraft:wind_charge"
   ],
-  "order": 3900,
+  "order": 3800,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/throwables.png",
   "tab": "minecraft:combat",
   "text_color": "#FFE066",

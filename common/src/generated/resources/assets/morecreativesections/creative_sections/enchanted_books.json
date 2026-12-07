@@ -3,7 +3,7 @@
   "items": [
     "minecraft:enchanted_book"
   ],
-  "order": 5400,
+  "order": 5300,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/enchanted_books.png",
   "tab": "minecraft:ingredients",
   "text_color": "#E8C0FF",

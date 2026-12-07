@@ -43,7 +43,7 @@ public class MoreCreativeSectionsClient implements ClientModInitializer {
         @Override
         public ResourceLocation getFabricId() {
 
-            return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "sections");
+            return new ResourceLocation(Constants.MOD_ID, "sections");
         }
     }
 }

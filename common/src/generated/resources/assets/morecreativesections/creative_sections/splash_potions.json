@@ -3,7 +3,7 @@
   "items": [
     "minecraft:splash_potion"
   ],
-  "order": 4400,
+  "order": 4300,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/splash_potions.png",
   "tab": "minecraft:food_and_drinks",
   "text_color": "#F4B8FF",

@@ -87,9 +87,9 @@ public class SectionConfigScreen extends Screen {
     private static final int BUTTON_GAP = 4;
 
     // The list on the left uses vanilla's own button textures.
-    private static final ResourceLocation BUTTON = ResourceLocation.withDefaultNamespace("widget/button");
-    private static final ResourceLocation BUTTON_HIGHLIGHTED = ResourceLocation.withDefaultNamespace("widget/button_highlighted");
-    private static final ResourceLocation BUTTON_PRESSED = ResourceLocation.withDefaultNamespace("widget/button_disabled");
+    private static final ResourceLocation BUTTON = new ResourceLocation("widget/button");
+    private static final ResourceLocation BUTTON_HIGHLIGHTED = new ResourceLocation("widget/button_highlighted");
+    private static final ResourceLocation BUTTON_PRESSED = new ResourceLocation("widget/button_disabled");
 
     // The middle of a fold button's arrow, from the left of the button.
     private static final int ARROW_CENTER_X = 9;
@@ -103,7 +103,7 @@ public class SectionConfigScreen extends Screen {
     private static final ResourceLocation SECTION_DISABLED = sprite("section_disabled");
 
     // What vanilla's group goes by, as no file makes it.
-    private static final ResourceLocation VANILLA_GROUP = ResourceLocation.withDefaultNamespace("vanilla");
+    private static final ResourceLocation VANILLA_GROUP = new ResourceLocation("vanilla");
 
     // The groups whose tabs are folded away in the list on the left. Remembered until the game is closed.
     private static final Set<ResourceLocation> CLOSED_GROUPS = new HashSet<>();
@@ -622,7 +622,7 @@ public class SectionConfigScreen extends Screen {
 
     private static ResourceLocation sprite(String name) {
 
-        return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "config/" + name);
+        return new ResourceLocation(Constants.MOD_ID, "config/" + name);
     }
 
     private static void drawButton(GuiGraphics graphics, ResourceLocation texture, AbstractButton button) {

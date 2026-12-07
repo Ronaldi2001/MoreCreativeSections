@@ -10,7 +10,7 @@
     "minecraft:rabbit_stew",
     "minecraft:suspicious_stew"
   ],
-  "order": 4200,
+  "order": 4100,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/meals.png",
   "tab": "minecraft:food_and_drinks",
   "text_color": "#FFE6B0",

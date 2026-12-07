@@ -1,6 +1,6 @@
 plugins {
     id 'multiloader-loader'
-    id 'net.neoforged.moddev'
+    id 'net.neoforged.gradle.userdev' version '7.0.107'
 }
 
 // The test mod, which only development uses and which never goes into the jar. Most of it is shared, in the common project.
@@ -14,51 +14,46 @@ sourceSets {
     }
 }
 
+// Without its own identifier NeoGradle merges the test mod into the real one, and only one mods.toml gets read
+sourceSets.testmod.runs.modIdentifier = 'example_mod'
+
 // Keeps it compiling, as nothing else in a build would notice if it broke.
 tasks.named('check') {
     dependsOn 'testmodClasses'
 }
 
-neoForge {
-    version = neoforge_version
-    addModdingDependenciesTo sourceSets.testmod
-    // Automatically enable neoforge AccessTransformers if the file exists
-    def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
-    if (at.exists()) {
-        accessTransformers.from(at.absolutePath)
+// Automatically enable neoforge AccessTransformers if the file exists
+// This location is hardcoded in FML and can not be changed.
+// https://github.com/neoforged/FancyModLoader/blob/a952595eaaddd571fbc53f43847680b00894e0c1/loader/src/main/java/net/neoforged/fml/loading/moddiscovery/ModFile.java#L118
+def at = file('src/main/resources/META-INF/accesstransformer.cfg')
+if (at.exists()) {
+    minecraft.accessTransformers.file at
+}
+runs {
+    configureEach {
+        modSource project.sourceSets.main
     }
-    parchment {
-        minecraftVersion = parchment_minecraft
-        mappingsVersion = parchment_version
+    client {
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        // The development client has the test mod in it
+        modSource project.sourceSets.testmod
     }
-    runs {
-        configureEach {
-            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
-            disableIdeRun() // The IDE's run configurations are the ones in .run
-        }
-        client {
-            client()
-        }
-        data {
-            data()
+    server {
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        programArgument '--nogui'
+    }
 
-            // DataGen can be run by - "./gradlew :neoforge:runData" in Terminal.
-            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-
-        }
-        server {
-            server()
-        }
+    gameTestServer {
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
     }
-    mods {
-        "${mod_id}" {
-            sourceSet sourceSets.main
-        }
-        example_mod {
-            sourceSet sourceSets.testmod
-        }
+
+    data {
+        programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
     }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+dependencies {
+    implementation "net.neoforged:neoforge:${neoforge_version}"
+}

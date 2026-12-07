@@ -37,7 +37,8 @@ public final class GadgetsTab {
                 .icon(() -> new ItemStack(Items.SPYGLASS))
                 .displayItems((parameters, output) -> List.of(GEMS, TOOLS, SNACKS, OTHERS)
                         .forEach(items -> items.forEach(output::accept)))
-                .backgroundTexture(ExampleMod.texture("example_tab"))
+                // Before 1.21 a tab's background is looked up in the vanilla folder, as tab_<suffix>, so the test mod ships it there.
+                .backgroundSuffix("example_tab.png")
                 .build());
     }
 

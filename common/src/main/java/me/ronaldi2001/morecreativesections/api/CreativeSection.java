@@ -227,7 +227,7 @@ public final class CreativeSection {
             this.tab = Objects.requireNonNull(tab, "tab");
             this.id = Objects.requireNonNull(id, "id");
             this.title = Component.translatable("section." + id.getNamespace() + "." + id.getPath());
-            this.header = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "textures/gui/creative_sections/" + id.getPath() + ".png");
+            this.header = new ResourceLocation(id.getNamespace(), "textures/gui/creative_sections/" + id.getPath() + ".png");
         }
 
         /**

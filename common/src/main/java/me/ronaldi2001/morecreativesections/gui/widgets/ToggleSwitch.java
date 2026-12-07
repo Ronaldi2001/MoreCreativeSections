@@ -70,6 +70,6 @@ public class ToggleSwitch {
 
     private static ResourceLocation sprite(String name) {
 
-        return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "toggle/" + name);
+        return new ResourceLocation(Constants.MOD_ID, "toggle/" + name);
     }
 }

@@ -3,7 +3,7 @@
   "items": [
     "minecraft:lingering_potion"
   ],
-  "order": 4500,
+  "order": 4400,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/lingering_potions.png",
   "tab": "minecraft:food_and_drinks",
   "text_color": "#A8C8FF",

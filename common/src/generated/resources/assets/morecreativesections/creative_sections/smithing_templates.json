@@ -21,7 +21,7 @@
     "minecraft:flow_armor_trim_smithing_template",
     "minecraft:bolt_armor_trim_smithing_template"
   ],
-  "order": 5300,
+  "order": 5200,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/smithing_templates.png",
   "tab": "minecraft:ingredients",
   "text_color": "#A8F0F4",

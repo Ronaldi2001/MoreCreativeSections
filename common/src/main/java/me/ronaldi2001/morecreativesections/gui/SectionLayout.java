@@ -46,17 +46,17 @@ public class SectionLayout {
     private static final int BUTTON_INSET = 2;
     // How much smaller the arrow is drawn than vanilla draws it, to fit the smaller button.
     private static final float ARROW_SCALE = 0.75F;
-    private static final ResourceLocation BUTTON = ResourceLocation.withDefaultNamespace("widget/button");
-    private static final ResourceLocation BUTTON_HIGHLIGHTED = ResourceLocation.withDefaultNamespace("widget/button_highlighted");
+    private static final ResourceLocation BUTTON = new ResourceLocation("widget/button");
+    private static final ResourceLocation BUTTON_HIGHLIGHTED = new ResourceLocation("widget/button_highlighted");
     // How soon, and how near, a second press has to follow the first to count as a double click.
     private static final long DOUBLE_CLICK_MILLIS = 300;
     private static final double DOUBLE_CLICK_DISTANCE = 4;
 
     // The "Misc" section above the items of a tab that belong to no section. Its header is exactly one row in size,
     // like every other, so it is never stretched.
-    private static final ResourceLocation MISC = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "misc");
+    private static final ResourceLocation MISC = new ResourceLocation(Constants.MOD_ID, "misc");
     private static final ResourceLocation MISC_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "textures/gui/creative_sections/empty.png");
+            new ResourceLocation(Constants.MOD_ID, "textures/gui/creative_sections/empty.png");
 
     // Maps a row of the item list to the section header covering it.
     private static final Map<Integer, Header> HEADER_ROWS = new HashMap<>();

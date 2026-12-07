@@ -17,7 +17,7 @@
     "minecraft:sniffer_spawn_egg",
     "minecraft:trader_llama_spawn_egg"
   ],
-  "order": 5600,
+  "order": 5500,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/farm_animals.png",
   "tab": "minecraft:spawn_eggs",
   "text_color": "#E8FFB0",

@@ -18,16 +18,16 @@ import java.util.function.Consumer;
 // run "gradlew sectionDatagen".
 class BuiltInSectionProvider extends CreativeSectionProvider {
 
-    private static final ResourceLocation BUILDING_BLOCKS = ResourceLocation.withDefaultNamespace("building_blocks");
-    private static final ResourceLocation COLORED_BLOCKS = ResourceLocation.withDefaultNamespace("colored_blocks");
-    private static final ResourceLocation NATURAL_BLOCKS = ResourceLocation.withDefaultNamespace("natural_blocks");
-    private static final ResourceLocation FUNCTIONAL_BLOCKS = ResourceLocation.withDefaultNamespace("functional_blocks");
-    private static final ResourceLocation REDSTONE_BLOCKS = ResourceLocation.withDefaultNamespace("redstone_blocks");
-    private static final ResourceLocation TOOLS_AND_UTILITIES = ResourceLocation.withDefaultNamespace("tools_and_utilities");
-    private static final ResourceLocation COMBAT = ResourceLocation.withDefaultNamespace("combat");
-    private static final ResourceLocation FOOD_AND_DRINKS = ResourceLocation.withDefaultNamespace("food_and_drinks");
-    private static final ResourceLocation INGREDIENTS = ResourceLocation.withDefaultNamespace("ingredients");
-    private static final ResourceLocation SPAWN_EGGS = ResourceLocation.withDefaultNamespace("spawn_eggs");
+    private static final ResourceLocation BUILDING_BLOCKS = new ResourceLocation("building_blocks");
+    private static final ResourceLocation COLORED_BLOCKS = new ResourceLocation("colored_blocks");
+    private static final ResourceLocation NATURAL_BLOCKS = new ResourceLocation("natural_blocks");
+    private static final ResourceLocation FUNCTIONAL_BLOCKS = new ResourceLocation("functional_blocks");
+    private static final ResourceLocation REDSTONE_BLOCKS = new ResourceLocation("redstone_blocks");
+    private static final ResourceLocation TOOLS_AND_UTILITIES = new ResourceLocation("tools_and_utilities");
+    private static final ResourceLocation COMBAT = new ResourceLocation("combat");
+    private static final ResourceLocation FOOD_AND_DRINKS = new ResourceLocation("food_and_drinks");
+    private static final ResourceLocation INGREDIENTS = new ResourceLocation("ingredients");
+    private static final ResourceLocation SPAWN_EGGS = new ResourceLocation("spawn_eggs");
 
     // Headers of several colors. Their sections tint each row to follow them, where the rest tint every slot alike.
     private static final Set<String> MULTICOLORED = Set.of("buckets", "concrete", "decoration", "wool");
@@ -504,7 +504,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.GOAT_HORN, Items.MUSIC_DISC_13, Items.MUSIC_DISC_CAT, Items.MUSIC_DISC_BLOCKS,
                         Items.MUSIC_DISC_CHIRP, Items.MUSIC_DISC_FAR, Items.MUSIC_DISC_MALL, Items.MUSIC_DISC_MELLOHI,
                         Items.MUSIC_DISC_STAL, Items.MUSIC_DISC_STRAD, Items.MUSIC_DISC_WARD, Items.MUSIC_DISC_11,
-                        Items.MUSIC_DISC_CREATOR_MUSIC_BOX, Items.MUSIC_DISC_WAIT, Items.MUSIC_DISC_CREATOR, Items.MUSIC_DISC_PRECIPICE,
+                        Items.MUSIC_DISC_WAIT,
                         Items.MUSIC_DISC_OTHERSIDE, Items.MUSIC_DISC_RELIC, Items.MUSIC_DISC_5, Items.MUSIC_DISC_PIGSTEP
                 ));
     }
@@ -527,11 +527,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE, Items.GOLDEN_LEGGINGS, Items.GOLDEN_BOOTS,
                         Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS,
                         Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS,
-                        Items.TURTLE_HELMET
-                ));
-
-        section(COMBAT, "animal_armor", "animal_armor", 0xF2C47E,
-                List.of(
+                        Items.TURTLE_HELMET,
                         Items.LEATHER_HORSE_ARMOR, Items.IRON_HORSE_ARMOR, Items.GOLDEN_HORSE_ARMOR, Items.DIAMOND_HORSE_ARMOR,
                         Items.WOLF_ARMOR
                 ));
@@ -737,16 +733,16 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
 
     private void section(ResourceLocation tab, String id, String texture, int color, List<Item> items) {
 
-        final CreativeSection.Builder builder = CreativeSection.builder(tab, ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, id))
-                .header(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "textures/gui/creative_sections/" + texture + ".png"))
+        final CreativeSection.Builder builder = CreativeSection.builder(tab, new ResourceLocation(Constants.MOD_ID, id))
+                .header(new ResourceLocation(Constants.MOD_ID, "textures/gui/creative_sections/" + texture + ".png"))
                 .textColor(color)
                 // Spaced out, so other sections can be put between these.
                 .order(order += 100)
                 .items(items);
         if (MULTICOLORED.contains(texture)) {
-            builder.rowTexture(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "textures/gui/creative_rows/" + texture + ".png"));
+            builder.rowTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/creative_rows/" + texture + ".png"));
         } else {
-            builder.slotTexture(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "textures/gui/creative_slots/" + texture + ".png"));
+            builder.slotTexture(new ResourceLocation(Constants.MOD_ID, "textures/gui/creative_slots/" + texture + ".png"));
         }
         output.accept(builder.build());
     }
