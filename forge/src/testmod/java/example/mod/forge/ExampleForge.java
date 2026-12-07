@@ -10,9 +10,9 @@ import net.minecraftforge.registries.RegisterEvent;
 @Mod(ExampleMod.ID)
 public class ExampleForge {
 
-    public ExampleForge(FMLJavaModLoadingContext context) {
+    public ExampleForge() {
 
-        context.getModEventBus().addListener((RegisterEvent event) -> {
+        FMLJavaModLoadingContext.get().getModEventBus().addListener((RegisterEvent event) -> {
             event.register(Registries.DATA_COMPONENT_TYPE, helper -> ExampleMod.registerComponents(helper::register));
             event.register(Registries.CREATIVE_MODE_TAB, helper -> ExampleMod.registerTabs(helper::register,
                     CreativeModeTab::builder, () -> CreativeModeTab.builder().withSearchBar()));
