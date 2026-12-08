@@ -1,41 +1,29 @@
 package example.mod.tabs;
 
-import com.mojang.serialization.Codec;
 import example.mod.ExampleMod;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
-import net.minecraft.core.component.DataComponentPredicate;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-// Tries telling variants of one item apart by their components: batteries of different charge, and potions.
+// Tries telling variants of one item apart by their NBT: batteries of different charge, and potions.
 public final class EnergyTab {
 
     private static final ResourceLocation TAB = ExampleMod.id("energy");
     private static final int FULL = 100000;
 
     // Stands in for the energy a real mod would store on its items.
-    private static final DataComponentType<Integer> ENERGY = DataComponentType.<Integer>builder()
-            .persistent(Codec.INT)
-            .networkSynchronized(ByteBufCodecs.VAR_INT)
-            .build();
-
-    public static void registerComponents(BiConsumer<ResourceLocation, DataComponentType<?>> registry) {
-
-        registry.accept(ExampleMod.id("energy"), ENERGY);
-    }
+    private static final String ENERGY = "Energy";
 
     public static void register(BiConsumer<ResourceLocation, CreativeModeTab> registry, Supplier<CreativeModeTab.Builder> builder) {
 
@@ -48,7 +36,7 @@ public final class EnergyTab {
                         output.accept(battery(battery, FULL, "Full"));
                     }
                     output.accept(potion());
-                    output.accept(PotionContents.createItemStack(Items.POTION, Potions.SWIFTNESS));
+                    output.accept(PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.SWIFTNESS));
                 })
                 .build());
     }
@@ -63,7 +51,8 @@ public final class EnergyTab {
                 .slotTexture(ExampleMod.texture("creative_slots/example1"))
                 .items(Items.REDSTONE_BLOCK, Items.COPPER_BLOCK)
                 .build());
-        final DataComponentPredicate full = DataComponentPredicate.builder().expect(ENERGY, FULL).build();
+        final CompoundTag full = new CompoundTag();
+        full.putInt(ENERGY, FULL);
         output.accept(CreativeSection.builder(TAB, ExampleMod.id("charged"))
                 .title(Component.literal("Charged"))
                 .header(ExampleMod.header("lighting"))
@@ -84,14 +73,14 @@ public final class EnergyTab {
 
     private static ItemStack potion() {
 
-        return PotionContents.createItemStack(Items.POTION, Potions.HEALING);
+        return PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.HEALING);
     }
 
     private static ItemStack battery(Item item, int energy, String name) {
 
         final ItemStack stack = new ItemStack(item);
-        stack.set(ENERGY, energy);
-        stack.set(DataComponents.ITEM_NAME, Component.literal(name + " Battery"));
+        stack.getOrCreateTag().putInt(ENERGY, energy);
+        stack.setHoverName(Component.literal(name + " Battery"));
         return stack;
     }
 }

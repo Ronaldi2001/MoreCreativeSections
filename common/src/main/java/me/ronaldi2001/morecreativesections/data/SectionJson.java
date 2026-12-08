@@ -5,11 +5,14 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonPrimitive;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.JsonOps;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
 import me.ronaldi2001.morecreativesections.api.SectionEntry;
+import net.minecraft.Util;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -77,8 +80,11 @@ public final class SectionJson {
             if (item.isJsonObject()) {
                 final JsonObject object = item.getAsJsonObject();
                 final ResourceLocation itemId = location(GsonHelper.getAsString(object, "id"));
-                if (object.has("components")) {
-                    builder.entry(itemId, GsonHelper.getAsJsonObject(object, "components"));
+                if (object.has("nbt")) {
+                    builder.item(itemId, readNbt(GsonHelper.getAsString(object, "nbt")));
+                } else if (object.has("components")) {
+                    // Components are from 1.20.5 on, and ignoring them would claim every variant of the item
+                    builder.unsupported(itemId);
                 } else {
                     builder.item(itemId);
                 }
@@ -130,14 +136,13 @@ public final class SectionJson {
         for (SectionEntry entry : section.entries()) {
             if (entry.isTag()) {
                 items.add("#" + entry.id());
-            } else if (entry.expected() == null && entry.components() == null) {
+            } else if (entry.nbt() == null) {
                 items.add(entry.id().toString());
             } else {
                 final JsonObject object = new JsonObject();
                 object.addProperty("id", entry.id().toString());
-                object.add("components", entry.components() != null ? entry.components() : DataComponentPredicate.CODEC
-                        .encodeStart(registries.createSerializationContext(JsonOps.INSTANCE), entry.expected())
-                        .getOrThrow(IllegalStateException::new));
+                // Written as SNBT, as plain JSON cannot say which kind of number a value is
+                object.addProperty("nbt", entry.nbt().toString());
                 items.add(object);
             }
         }
@@ -152,7 +157,7 @@ public final class SectionJson {
         if (title.isJsonPrimitive()) {
             return Component.translatable(title.getAsString());
         }
-        return ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, title).getOrThrow(JsonParseException::new);
+        return Util.getOrThrow(ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, title), JsonParseException::new);
     }
 
     static JsonElement writeTitle(Component title) {
@@ -161,8 +166,8 @@ public final class SectionJson {
                 && contents.getFallback() == null && title.getStyle().isEmpty() && title.getSiblings().isEmpty()) {
             return new JsonPrimitive(contents.getKey());
         }
-        final JsonElement json = ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, title)
-                .getOrThrow(IllegalStateException::new);
+        final JsonElement json = Util.getOrThrow(ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, title),
+                IllegalStateException::new);
         if (json.isJsonPrimitive()) {
             final JsonObject literal = new JsonObject();
             literal.add("text", json);
@@ -182,6 +187,15 @@ public final class SectionJson {
             throw new JsonParseException("Not a color: " + text);
         }
         return (int) Long.parseLong(text.substring(1), 16);
+    }
+
+    private static CompoundTag readNbt(String text) {
+
+        try {
+            return TagParser.parseTag(text);
+        } catch (CommandSyntaxException e) {
+            throw new JsonParseException("Not NBT: " + text, e);
+        }
     }
 
     static ResourceLocation location(String text) {

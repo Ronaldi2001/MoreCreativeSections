@@ -187,10 +187,10 @@ public final class SectionTextures {
                 throw new IOException("There are no frames to show");
             }
             // The first frame of the animation stands in where no usable still frame is named.
-            int stillIndex = meta.get().stillFrame().orElse(frames.getFirst().index());
+            int stillIndex = meta.get().stillFrame().orElse(frames.get(0).index());
             if (stillIndex < 0 || stillIndex >= count) {
                 Constants.LOG.warn("The still_frame {} of {} is not one of its {} frames", stillIndex, key.texture(), count);
-                stillIndex = frames.getFirst().index();
+                stillIndex = frames.get(0).index();
             }
             return Optional.of(new Animation(image.width(), image.height(), frameWidth, frameHeight, List.copyOf(frames),
                     frames.stream().mapToInt(Frame::time).sum(), meta.get().interpolate(), stillIndex,

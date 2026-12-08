@@ -2,12 +2,8 @@
   "header": "morecreativesections:textures/gui/creative_sections/brewing.png",
   "items": [
     {
-      "components": {
-        "minecraft:potion_contents": {
-          "potion": "minecraft:healing"
-        }
-      },
-      "id": "minecraft:potion"
+      "id": "minecraft:potion",
+      "nbt": "{Potion:\"minecraft:healing\"}"
     }
   ],
   "order": 300,

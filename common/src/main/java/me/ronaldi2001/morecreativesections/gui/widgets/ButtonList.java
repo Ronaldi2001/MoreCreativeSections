@@ -43,6 +43,7 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
                 height, y, ROW_SPACING);
         this.scrollbar = scrollbar;
         setX(x);
+        setRenderBackground(false);
     }
 
     // Whether a list of this height needs to scroll to show this many rows.
@@ -130,13 +131,6 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
                 .ifPresent(this::ensureVisible);
     }
 
-    // The list's own scrollbar is replaced by the one drawn in renderDecorations.
-    @Override
-    protected boolean scrollbarVisible() {
-
-        return false;
-    }
-
     @Override
     protected void renderDecorations(@NotNull GuiGraphics graphics, int mouseX, int mouseY) {
 
@@ -210,15 +204,8 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
     @Override
     protected int getScrollbarPosition() {
 
-        return scrollbar == null ? getRight() : grooveLeft();
-    }
-
-    @Override
-    protected void renderListBackground(@NotNull GuiGraphics graphics) {
-    }
-
-    @Override
-    protected void renderListSeparators(@NotNull GuiGraphics graphics) {
+        // The list's own scrollbar cannot be switched off, so it is put out of sight. Ours is drawn in renderDecorations.
+        return -10000;
     }
 
     // Where a list's scrollbar goes: how far right of the rows, how far below the list's top, and how tall.

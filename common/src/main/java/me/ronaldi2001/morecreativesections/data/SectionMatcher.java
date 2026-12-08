@@ -32,7 +32,7 @@ public final class SectionMatcher {
     private record Claim(Predicate<ItemStack> test, List<ItemStack> members) {
     }
 
-    // Hands out the stacks. Entries naming components are served first, then plain items, then tags, and sections of
+    // Hands out the stacks. Entries naming NBT are served first, then plain items, then tags, and sections of
     // equal claim in the order given. Sections which get nothing are left out. The stacks given are left as they are.
     //
     // Each pass goes over the stacks once. A stack is looked up by its item, so what a pass costs grows with the number
@@ -42,7 +42,7 @@ public final class SectionMatcher {
         // What each entry of each section has been given, so they can be shown in the order they were written.
         final Map<CreativeSection, List<List<ItemStack>>> claimed = new LinkedHashMap<>();
         // The entries of each kind, in the order they are served in. A stack goes to the first one which takes it.
-        final Map<Item, List<Claim>> withComponents = new HashMap<>();
+        final Map<Item, List<Claim>> withNbt = new HashMap<>();
         final Map<Item, List<ItemStack>> plain = new HashMap<>();
         final List<Claim> tags = new ArrayList<>();
 
@@ -57,7 +57,7 @@ public final class SectionMatcher {
                         final Item item = entry.item();
                         final Predicate<ItemStack> matcher = entry.matcher(registries);
                         if (item != null && matcher != null) {
-                            withComponents.computeIfAbsent(item, unused -> new ArrayList<>()).add(new Claim(matcher, members));
+                            withNbt.computeIfAbsent(item, unused -> new ArrayList<>()).add(new Claim(matcher, members));
                         }
                     }
                     case 1 -> {
@@ -77,9 +77,9 @@ public final class SectionMatcher {
         }
 
         List<ItemStack> remaining = stacks;
-        if (!withComponents.isEmpty()) {
+        if (!withNbt.isEmpty()) {
             remaining = pass(remaining, stack -> {
-                final List<Claim> claims = withComponents.get(stack.getItem());
+                final List<Claim> claims = withNbt.get(stack.getItem());
                 if (claims != null) {
                     for (Claim claim : claims) {
                         if (claim.test().test(stack)) {

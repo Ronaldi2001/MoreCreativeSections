@@ -1,6 +1,11 @@
 plugins {
-    id 'multiloader-loader'
+    id 'idea'
+    id 'maven-publish'
     id 'net.neoforged.gradle.userdev' version '7.0.107'
+    id 'java-library'
+}
+base {
+    archivesName = "${mod_id}-neoforge-${minecraft_version}"
 }
 
 // The test mod, which only development uses and which never goes into the jar. Most of it is shared, in the common project.
@@ -25,9 +30,8 @@ tasks.named('check') {
 // Automatically enable neoforge AccessTransformers if the file exists
 // This location is hardcoded in FML and can not be changed.
 // https://github.com/neoforged/FancyModLoader/blob/a952595eaaddd571fbc53f43847680b00894e0c1/loader/src/main/java/net/neoforged/fml/loading/moddiscovery/ModFile.java#L118
-def at = file('src/main/resources/META-INF/accesstransformer.cfg')
-if (at.exists()) {
-    minecraft.accessTransformers.file at
+if (file('src/main/resources/META-INF/accesstransformer.cfg').exists()) {
+    minecraft.accessTransformers.file file('src/main/resources/META-INF/accesstransformer.cfg')
 }
 runs {
     configureEach {
@@ -56,4 +60,36 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     implementation "net.neoforged:neoforge:${neoforge_version}"
+    compileOnly project(":common")
+}
+
+// NeoGradle compiles the game, but we don't want to add our common code to the game's code
+Spec<Task> notNeoTask = { Task it -> !it.name.startsWith("neo") } as Spec<Task>
+
+// Only the real mod takes in the common code, not the extra source sets
+tasks.named("compileJava", JavaCompile) {
+    source(project(":common").sourceSets.main.allSource)
+}
+
+tasks.withType(Javadoc).matching(notNeoTask).configureEach {
+    source(project(":common").sourceSets.main.allJava)
+}
+
+
+tasks.named("processResources", ProcessResources) {
+    from project(":common").sourceSets.main.resources
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId base.archivesName.get()
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url "file://" + System.getenv("local_maven")
+        }
+    }
 }

@@ -1,13 +1,9 @@
 package me.ronaldi2001.morecreativesections.api;
 
-import com.google.gson.JsonElement;
-import com.mojang.serialization.DataResult;
-import com.mojang.serialization.JsonOps;
-import me.ronaldi2001.morecreativesections.Constants;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -20,7 +16,7 @@ import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
- * One line of a section's item list: an item, an item with certain components, or an item tag. Entries are made with
+ * One line of a section's item list: an item, an item with certain NBT, or an item tag. Entries are made with
  * the factories here, or more usually through the builder of {@link CreativeSection}.
  * <p>
  * An entry may name an item, tag or component of a mod which is not installed. It then matches nothing and is skipped
@@ -31,37 +27,36 @@ public final class SectionEntry {
     private final ResourceLocation id;
     private final boolean tag;
     @Nullable
-    private final DataComponentPredicate expected;
-    @Nullable
-    private final JsonElement components;
+    private final CompoundTag nbt;
+    // Set for an entry this version cannot understand, which must not be widened to the whole item
+    private final boolean unsupported;
 
-    private SectionEntry(ResourceLocation id, boolean tag, @Nullable DataComponentPredicate expected,
-                         @Nullable JsonElement components) {
+    private SectionEntry(ResourceLocation id, boolean tag, @Nullable CompoundTag nbt, boolean unsupported) {
 
-        this.id = Objects.requireNonNull(id, "id");
+        this.id = id;
         this.tag = tag;
-        this.expected = expected;
-        this.components = components;
+        this.nbt = nbt;
+        this.unsupported = unsupported;
     }
 
     /**
-     * Every variant of an item which no entry with components claimed.
+     * Every variant of an item which no entry with NBT claimed.
      *
      * @param id The id of the item, which need not be installed.
      */
     public static SectionEntry item(ResourceLocation id) {
 
-        return new SectionEntry(id, false, null, null);
+        return new SectionEntry(id, false, null, false);
     }
 
     /**
-     * Only the variants of an item which have exactly these components.
+     * Only the variants of an item whose NBT has all of these keys, with exactly these values.
      *
      * @param id The id of the item, which need not be installed.
      */
-    public static SectionEntry item(ResourceLocation id, DataComponentPredicate components) {
+    public static SectionEntry item(ResourceLocation id, CompoundTag nbt) {
 
-        return new SectionEntry(id, false, Objects.requireNonNull(components, "components"), null);
+        return new SectionEntry(id, false, Objects.requireNonNull(nbt, "nbt").copy(), false);
     }
 
     /**
@@ -71,17 +66,17 @@ public final class SectionEntry {
      */
     public static SectionEntry tag(ResourceLocation id) {
 
-        return new SectionEntry(id, true, null, null);
+        return new SectionEntry(id, true, null, false);
     }
 
     /**
-     * An item with components as they were written in a section file. They can only be understood once in a world, so
-     * this is for the file reader. Mods should use {@link #item(ResourceLocation, DataComponentPredicate)}.
+     * An item asking for something this version does not have, such as the data components of 1.20.5. It matches
+     * nothing. For the file reader only.
      */
     @ApiStatus.Internal
-    public static SectionEntry fromFile(ResourceLocation id, JsonElement components) {
+    public static SectionEntry unsupported(ResourceLocation id) {
 
-        return new SectionEntry(id, false, null, Objects.requireNonNull(components, "components"));
+        return new SectionEntry(id, false, null, true);
     }
 
     /**
@@ -101,22 +96,12 @@ public final class SectionEntry {
     }
 
     /**
-     * @return The components an item must have, as given to a factory, or null.
+     * @return A copy of the NBT an item must have, or null.
      */
     @Nullable
-    public DataComponentPredicate expected() {
+    public CompoundTag nbt() {
 
-        return expected;
-    }
-
-    /**
-     * @return The components an item must have, as read from a section file, or null.
-     */
-    @ApiStatus.Internal
-    @Nullable
-    public JsonElement components() {
-
-        return components;
+        return nbt == null ? null : nbt.copy();
     }
 
     /**
@@ -127,7 +112,7 @@ public final class SectionEntry {
         if (tag) {
             return 2;
         }
-        return expected == null && components == null ? 1 : 0;
+        return nbt == null && !unsupported ? 1 : 0;
     }
 
     /**
@@ -141,7 +126,7 @@ public final class SectionEntry {
     }
 
     /**
-     * @return A test for the stacks the entry asks for, or null if it names an item or component that does not exist,
+     * @return A test for the stacks the entry asks for, or null if it names an item that does not exist,
      * such as one of a mod which is not installed.
      */
     @Nullable
@@ -152,40 +137,35 @@ public final class SectionEntry {
             return stack -> stack.is(key);
         }
         final Optional<Item> item = BuiltInRegistries.ITEM.getOptional(id);
-        if (item.isEmpty()) {
+        if (item.isEmpty() || unsupported) {
             return null;
         }
-        DataComponentPredicate required = expected;
-        if (components != null) {
-            // Only a result with nothing wrong will do, as a partial one would ask for less than was written.
-            final DataResult<DataComponentPredicate> parsed = DataComponentPredicate.CODEC
-                    .parse(registries.createSerializationContext(JsonOps.INSTANCE), components);
-            if (parsed.isError()) {
-                Constants.LOG.debug("Skipping a section entry for {}, as its components are not understood", id);
-                return null;
-            }
-            required = parsed.getOrThrow();
-        }
-        final DataComponentPredicate predicate = required;
-        return stack -> stack.is(item.get()) && (predicate == null || predicate.test(stack));
+        final CompoundTag required = nbt;
+        return stack -> stack.is(item.get()) && (required == null || has(stack.getTag(), required));
+    }
+
+    private static boolean has(@Nullable CompoundTag actual, CompoundTag required) {
+
+        return required.getAllKeys().stream()
+                .allMatch(key -> actual != null && Objects.equals(required.get(key), actual.get(key)));
     }
 
     @Override
     public boolean equals(Object other) {
 
         return other instanceof SectionEntry entry && tag == entry.tag && id.equals(entry.id)
-                && Objects.equals(expected, entry.expected) && Objects.equals(components, entry.components);
+                && Objects.equals(nbt, entry.nbt) && unsupported == entry.unsupported;
     }
 
     @Override
     public int hashCode() {
 
-        return Objects.hash(id, tag, expected, components);
+        return Objects.hash(id, tag, nbt, unsupported);
     }
 
     @Override
     public String toString() {
 
-        return (tag ? "#" : "") + id + (expected != null ? " " + expected : "") + (components != null ? " " + components : "");
+        return (tag ? "#" : "") + id + (nbt != null ? " " + nbt : "");
     }
 }

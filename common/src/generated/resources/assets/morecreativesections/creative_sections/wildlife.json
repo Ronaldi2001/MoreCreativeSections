@@ -1,7 +1,6 @@
 {
   "header": "morecreativesections:textures/gui/creative_sections/wildlife.png",
   "items": [
-    "minecraft:armadillo_spawn_egg",
     "minecraft:bat_spawn_egg",
     "minecraft:cat_spawn_egg",
     "minecraft:fox_spawn_egg",

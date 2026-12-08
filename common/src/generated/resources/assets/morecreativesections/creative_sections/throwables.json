@@ -5,8 +5,7 @@
     "minecraft:tnt",
     "minecraft:end_crystal",
     "minecraft:snowball",
-    "minecraft:egg",
-    "minecraft:wind_charge"
+    "minecraft:egg"
   ],
   "order": 3800,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/throwables.png",

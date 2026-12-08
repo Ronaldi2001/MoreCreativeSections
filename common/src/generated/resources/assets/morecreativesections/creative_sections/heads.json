@@ -10,8 +10,7 @@
     "minecraft:dragon_head",
     "minecraft:dragon_egg",
     "minecraft:end_portal_frame",
-    "minecraft:ender_eye",
-    "minecraft:vault"
+    "minecraft:ender_eye"
   ],
   "order": 2400,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/heads.png",

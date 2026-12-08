@@ -3,7 +3,6 @@ package example.mod;
 import example.mod.tabs.EnergyTab;
 import example.mod.tabs.GadgetsTab;
 import example.mod.tabs.TagTab;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 
@@ -45,11 +44,6 @@ public final class ExampleMod {
     public static ResourceLocation slot(String name) {
 
         return new ResourceLocation("morecreativesections", "textures/gui/creative_slots/" + name + ".png");
-    }
-
-    public static void registerComponents(BiConsumer<ResourceLocation, DataComponentType<?>> registry) {
-
-        EnergyTab.registerComponents(registry);
     }
 
     // Loaders make their tab builders differently, so they hand them in: a plain one, and one for a tab with a search bar.

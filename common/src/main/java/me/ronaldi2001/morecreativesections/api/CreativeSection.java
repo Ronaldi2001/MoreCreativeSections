@@ -1,9 +1,7 @@
 package me.ronaldi2001.morecreativesections.api;
 
-import com.google.gson.JsonElement;
-import net.minecraft.core.component.DataComponentPredicate;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -16,9 +14,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 
 /**
  * A titled group of items shown under its own section header inside a creative tab. The game reads sections from
@@ -29,7 +25,7 @@ import java.util.Optional;
  * <ul>
  *     <li>A section's id is its file's namespace and path, so give it your own mod id as the namespace. Ids only have to
  *     be unique, whichever tab the sections are in, and a resource pack replaces a section by using the same id.</li>
- *     <li>An item goes to one section of a tab only. Entries with components are served first, then plain item ids, then
+ *     <li>An item goes to one section of a tab only. Entries with NBT are served first, then plain item ids, then
  *     tags, and among equals the section with the lower {@link #order()} comes first, then the lower id.</li>
  *     <li>Entries naming an item, tag or component which does not exist, such as those of a mod which is not installed,
  *     are skipped without a warning. A section which ends up with no items is not shown.</li>
@@ -382,30 +378,31 @@ public final class CreativeSection {
         }
 
         /**
-         * Adds only the variants of an item which have exactly these components. They are claimed ahead of sections
-         * asking for the item as a whole.
+         * Adds only the variants of an item whose NBT has all of these keys, with exactly these values. They are
+         * claimed ahead of sections asking for the item as a whole.
          */
-        public Builder item(ItemLike item, DataComponentPredicate components) {
+        public Builder item(ItemLike item, CompoundTag nbt) {
 
-            entries.add(SectionEntry.item(idOf(item), Objects.requireNonNull(components, "components")));
+            return item(idOf(item), nbt);
+        }
+
+        /**
+         * The same, for an item named by id, which need not be installed.
+         */
+        public Builder item(ResourceLocation item, CompoundTag nbt) {
+
+            entries.add(SectionEntry.item(Objects.requireNonNull(item, "item"), Objects.requireNonNull(nbt, "nbt")));
             return this;
         }
 
         /**
-         * Adds the variant of an item which this stack is, going by every component changed from the item's defaults.
-         * A stack with none changed adds the item as a whole.
+         * Adds the variant of an item which this stack is, going by all of its NBT. A stack with none adds the item as
+         * a whole.
          */
         public Builder item(ItemStack stack) {
 
-            final DataComponentPredicate.Builder components = DataComponentPredicate.builder();
-            boolean changed = false;
-            for (Map.Entry<DataComponentType<?>, Optional<?>> entry : stack.getComponentsPatch().entrySet()) {
-                if (entry.getValue().isPresent()) {
-                    expect(components, entry.getKey(), entry.getValue().get());
-                    changed = true;
-                }
-            }
-            return changed ? item(stack.getItem(), components.build()) : item(idOf(stack.getItem()));
+            final CompoundTag nbt = stack.getTag();
+            return nbt == null || nbt.isEmpty() ? item(idOf(stack.getItem())) : item(stack.getItem(), nbt);
         }
 
         /**
@@ -423,19 +420,13 @@ public final class CreativeSection {
         }
 
         /**
-         * Adds an entry as it was read from a section file. For the file reader only.
+         * Adds an entry which this version cannot understand. For the file reader only.
          */
         @ApiStatus.Internal
-        public Builder entry(ResourceLocation item, JsonElement components) {
+        public Builder unsupported(ResourceLocation item) {
 
-            entries.add(SectionEntry.fromFile(Objects.requireNonNull(item, "item"), components));
+            entries.add(SectionEntry.unsupported(Objects.requireNonNull(item, "item")));
             return this;
-        }
-
-        @SuppressWarnings("unchecked")
-        private static <T> void expect(DataComponentPredicate.Builder builder, DataComponentType<T> type, Object value) {
-
-            builder.expect(type, (T) value);
         }
 
         private static ResourceLocation idOf(ItemLike item) {

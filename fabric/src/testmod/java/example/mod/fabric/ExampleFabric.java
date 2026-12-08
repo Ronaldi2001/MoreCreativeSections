@@ -12,7 +12,6 @@ public class ExampleFabric implements ModInitializer {
     @Override
     public void onInitialize() {
 
-        ExampleMod.registerComponents((id, type) -> Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, id, type));
         ExampleMod.registerTabs((id, tab) -> Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, tab),
                 FabricItemGroup::builder, SearchTabBuilder::new);
     }

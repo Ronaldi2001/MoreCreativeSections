@@ -13,7 +13,7 @@ add its own in a resource pack. The file's namespace and path are the section's 
   "items": [
     "somemod:iron_gear",
     "#somemod:gears",
-    { "id": "somemod:battery", "components": { "somemod:energy": 100000 } }
+    { "id": "somemod:battery", "nbt": "{Energy:100000}" }
   ]
 }
 ```
@@ -21,7 +21,7 @@ add its own in a resource pack. The file's namespace and path are the section's 
 | Field                         | Needed | Meaning                                                                                                                      |
 |-------------------------------|--------|------------------------------------------------------------------------------------------------------------------------------|
 | `tab`                         | yes    | The creative tab the section is in.                                                                                          |
-| `items`                       | yes    | Item ids, `#` item tags, and items with components.                                                                          |
+| `items`                       | yes    | Item ids, `#` item tags, and items with NBT.                                                                                 |
 | `title`                       | no     | A translation key (shown as written if nothing translates it) or a text component. Defaults to `section.<namespace>.<path>`. |
 | `header`                      | no     | A 162x18 texture. Defaults to `<namespace>:textures/gui/creative_sections/<path>.png`.                                       |
 | `slot_texture`                | no     | An 18x18 texture drawn on every slot of the section. Use this or `row_texture`, not both.                                                                        |
@@ -124,7 +124,7 @@ any time. Every other package (`gui`, `data`, `config`, `mixin`, `platform`) is 
 | `allDatagen`                                                   | Runs both datagen tasks below. They run through Fabric, and every loader uses what they write. |
 | `sectionDatagen`                                               | Writes vanilla's sections from `BuiltInSectionProvider` into `common/src/generated/resources`. |
 | `testmodDatagen`                                               | Writes the test mod's sections into `common/src/testmod/generated`.                            |
-| `:fabric:runClient`, `:neoforge:runClient` | Start the game with the test mod in it.                                                        |
+| `:fabric:runClient`, `:neoforge:runClient`, `:forge:runClient` | Start the game with the test mod in it.                                                        |
 
 The test mod is shared in `common/src/testmod`, with one class per example tab, and each loader has a small class which
 registers it in its own `src/testmod`. It is never part of a built jar.

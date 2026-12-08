@@ -1,7 +1,6 @@
 {
   "header": "morecreativesections:textures/gui/creative_sections/undead.png",
   "items": [
-    "minecraft:bogged_spawn_egg",
     "minecraft:drowned_spawn_egg",
     "minecraft:husk_spawn_egg",
     "minecraft:phantom_spawn_egg",

@@ -409,7 +409,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                 List.of(
                         Items.SKELETON_SKULL, Items.WITHER_SKELETON_SKULL, Items.PLAYER_HEAD, Items.ZOMBIE_HEAD,
                         Items.CREEPER_HEAD, Items.PIGLIN_HEAD, Items.DRAGON_HEAD, Items.DRAGON_EGG,
-                        Items.END_PORTAL_FRAME, Items.ENDER_EYE, Items.VAULT
+                        Items.END_PORTAL_FRAME, Items.ENDER_EYE
                 ));
 
         section(FUNCTIONAL_BLOCKS, "infested", "infested", 0xD5DDE8,
@@ -483,7 +483,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.FISHING_ROD, Items.FLINT_AND_STEEL, Items.FIRE_CHARGE, Items.BONE_MEAL,
                         Items.SHEARS, Items.BRUSH, Items.NAME_TAG, Items.LEAD,
                         Items.BUNDLE, Items.COMPASS, Items.RECOVERY_COMPASS, Items.CLOCK,
-                        Items.SPYGLASS, Items.MAP, Items.WRITABLE_BOOK, Items.WIND_CHARGE,
+                        Items.SPYGLASS, Items.MAP, Items.WRITABLE_BOOK,
                         Items.ENDER_PEARL, Items.ENDER_EYE, Items.ELYTRA, Items.FIREWORK_ROCKET
                 ));
 
@@ -516,7 +516,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.WOODEN_SWORD, Items.STONE_SWORD, Items.IRON_SWORD, Items.GOLDEN_SWORD,
                         Items.DIAMOND_SWORD, Items.NETHERITE_SWORD, Items.WOODEN_AXE, Items.STONE_AXE,
                         Items.IRON_AXE, Items.GOLDEN_AXE, Items.DIAMOND_AXE, Items.NETHERITE_AXE,
-                        Items.TRIDENT, Items.MACE, Items.SHIELD
+                        Items.TRIDENT, Items.SHIELD
                 ));
 
         section(COMBAT, "armor", "armor", 0xC8D8FF,
@@ -528,8 +528,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS,
                         Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS,
                         Items.TURTLE_HELMET,
-                        Items.LEATHER_HORSE_ARMOR, Items.IRON_HORSE_ARMOR, Items.GOLDEN_HORSE_ARMOR, Items.DIAMOND_HORSE_ARMOR,
-                        Items.WOLF_ARMOR
+                        Items.LEATHER_HORSE_ARMOR, Items.IRON_HORSE_ARMOR, Items.GOLDEN_HORSE_ARMOR, Items.DIAMOND_HORSE_ARMOR
                 ));
 
         section(COMBAT, "ranged", "ranged", 0xB9F27C,
@@ -541,7 +540,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(COMBAT, "throwables", "throwables", 0xFFE066,
                 List.of(
                         Items.TOTEM_OF_UNDYING, Items.TNT, Items.END_CRYSTAL, Items.SNOWBALL,
-                        Items.EGG, Items.WIND_CHARGE
+                        Items.EGG
                 ));
     }
 
@@ -572,7 +571,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
 
         section(FOOD_AND_DRINKS, "drinks", "drinks", 0xB0F0F4,
                 List.of(
-                        Items.MILK_BUCKET, Items.HONEY_BOTTLE, Items.OMINOUS_BOTTLE, Items.POTION
+                        Items.MILK_BUCKET, Items.HONEY_BOTTLE, Items.POTION
                 ));
 
         section(FOOD_AND_DRINKS, "splash_potions", "splash_potions", 0xF4B8FF,
@@ -602,7 +601,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.STICK, Items.FLINT, Items.WHEAT, Items.BONE,
                         Items.BONE_MEAL, Items.STRING, Items.FEATHER, Items.SNOWBALL,
                         Items.EGG, Items.LEATHER, Items.RABBIT_HIDE, Items.HONEYCOMB,
-                        Items.INK_SAC, Items.GLOW_INK_SAC, Items.TURTLE_SCUTE, Items.ARMADILLO_SCUTE,
+                        Items.INK_SAC, Items.GLOW_INK_SAC, Items.SCUTE,
                         Items.SLIME_BALL, Items.CLAY_BALL, Items.BOWL, Items.BRICK,
                         Items.NETHER_BRICK, Items.PAPER, Items.BOOK, Items.FIREWORK_STAR,
                         Items.GLASS_BOTTLE
@@ -611,10 +610,10 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(INGREDIENTS, "rare_materials", "rare_materials", 0xFFF59C,
                 List.of(
                         Items.PRISMARINE_SHARD, Items.PRISMARINE_CRYSTALS, Items.NAUTILUS_SHELL, Items.HEART_OF_THE_SEA,
-                        Items.FIRE_CHARGE, Items.BLAZE_ROD, Items.BREEZE_ROD, Items.HEAVY_CORE,
+                        Items.FIRE_CHARGE, Items.BLAZE_ROD,
                         Items.NETHER_STAR, Items.ENDER_PEARL, Items.ENDER_EYE, Items.SHULKER_SHELL,
                         Items.POPPED_CHORUS_FRUIT, Items.ECHO_SHARD, Items.DISC_FRAGMENT_5, Items.EXPERIENCE_BOTTLE,
-                        Items.TRIAL_KEY, Items.OMINOUS_TRIAL_KEY
+                        Items.TRIAL_KEY
                 ));
 
         section(INGREDIENTS, "dyes", "dyes", 0xFFFFFF,
@@ -637,18 +636,18 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(INGREDIENTS, "banner_patterns", "banner_patterns", 0xFFC8C0,
                 List.of(
                         Items.FLOWER_BANNER_PATTERN, Items.CREEPER_BANNER_PATTERN, Items.SKULL_BANNER_PATTERN, Items.MOJANG_BANNER_PATTERN,
-                        Items.GLOBE_BANNER_PATTERN, Items.PIGLIN_BANNER_PATTERN, Items.FLOW_BANNER_PATTERN, Items.GUSTER_BANNER_PATTERN
+                        Items.GLOBE_BANNER_PATTERN, Items.PIGLIN_BANNER_PATTERN
                 ));
 
         section(INGREDIENTS, "pottery_sherds", "pottery_sherds", 0xFFC4A0,
                 List.of(
                         Items.ANGLER_POTTERY_SHERD, Items.ARCHER_POTTERY_SHERD, Items.ARMS_UP_POTTERY_SHERD,
                         Items.BLADE_POTTERY_SHERD, Items.BREWER_POTTERY_SHERD, Items.BURN_POTTERY_SHERD,
-                        Items.DANGER_POTTERY_SHERD, Items.FLOW_POTTERY_SHERD, Items.EXPLORER_POTTERY_SHERD,
-                        Items.FRIEND_POTTERY_SHERD, Items.GUSTER_POTTERY_SHERD, Items.HEART_POTTERY_SHERD,
+                        Items.DANGER_POTTERY_SHERD, Items.EXPLORER_POTTERY_SHERD,
+                        Items.FRIEND_POTTERY_SHERD, Items.HEART_POTTERY_SHERD,
                         Items.HEARTBREAK_POTTERY_SHERD, Items.HOWL_POTTERY_SHERD, Items.MINER_POTTERY_SHERD,
                         Items.MOURNER_POTTERY_SHERD, Items.PLENTY_POTTERY_SHERD, Items.PRIZE_POTTERY_SHERD,
-                        Items.SCRAPE_POTTERY_SHERD, Items.SHEAF_POTTERY_SHERD, Items.SHELTER_POTTERY_SHERD,
+                        Items.SHEAF_POTTERY_SHERD, Items.SHELTER_POTTERY_SHERD,
                         Items.SKULL_POTTERY_SHERD, Items.SNORT_POTTERY_SHERD
                 ));
 
@@ -659,8 +658,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE, Items.RAISER_ARMOR_TRIM_SMITHING_TEMPLATE, Items.SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE,
                         Items.HOST_ARMOR_TRIM_SMITHING_TEMPLATE, Items.WARD_ARMOR_TRIM_SMITHING_TEMPLATE, Items.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE,
                         Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE, Items.SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE, Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE,
-                        Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE, Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE, Items.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE,
-                        Items.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE
+                        Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE, Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE
                 ));
 
         section(INGREDIENTS, "enchanted_books", "enchanted_books", 0xE8C0FF,
@@ -688,7 +686,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
 
         section(SPAWN_EGGS, "wildlife", "wildlife", 0xFFE0B0,
                 List.of(
-                        Items.ARMADILLO_SPAWN_EGG, Items.BAT_SPAWN_EGG, Items.CAT_SPAWN_EGG, Items.FOX_SPAWN_EGG,
+                        Items.BAT_SPAWN_EGG, Items.CAT_SPAWN_EGG, Items.FOX_SPAWN_EGG,
                         Items.FROG_SPAWN_EGG, Items.OCELOT_SPAWN_EGG, Items.PANDA_SPAWN_EGG, Items.PARROT_SPAWN_EGG,
                         Items.POLAR_BEAR_SPAWN_EGG, Items.WOLF_SPAWN_EGG
                 ));
@@ -703,7 +701,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
 
         section(SPAWN_EGGS, "undead", "undead", 0xC8F0C0,
                 List.of(
-                        Items.BOGGED_SPAWN_EGG, Items.DROWNED_SPAWN_EGG, Items.HUSK_SPAWN_EGG,
+                        Items.DROWNED_SPAWN_EGG, Items.HUSK_SPAWN_EGG,
                         Items.PHANTOM_SPAWN_EGG, Items.SKELETON_SPAWN_EGG, Items.SKELETON_HORSE_SPAWN_EGG,
                         Items.STRAY_SPAWN_EGG, Items.ZOMBIE_SPAWN_EGG, Items.ZOMBIE_HORSE_SPAWN_EGG,
                         Items.ZOMBIE_VILLAGER_SPAWN_EGG

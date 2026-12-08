@@ -182,7 +182,7 @@ public class SectionConfigScreen extends Screen {
                 .toList();
         loose.removeAll(vanilla);
         if (!vanilla.isEmpty()) {
-            folds.addFirst(new Fold(VANILLA_GROUP, text("group.minecraft"), vanilla));
+            folds.add(0, new Fold(VANILLA_GROUP, text("group.minecraft"), vanilla));
         }
         final int openRows = folds.stream().mapToInt(fold -> 1 + fold.tabs().size()).sum() + loose.size();
 

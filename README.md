@@ -1,7 +1,7 @@
 # More Creative Sections
 
-**Stop scrolling through a wall of items.** More Creative Sections splits the creative inventory into titled sections, works with Fabric and
-NeoForge on Minecraft 1.20.5-1.20.6.
+**Stop scrolling through a wall of items.** More Creative Sections splits the creative inventory into titled sections, works with Fabric, Forge and
+NeoForge on Minecraft 1.20.3-1.20.4.
 
 ![Folding sections in the creative inventory](docs/assets/folding.gif)
 
@@ -17,7 +17,7 @@ NeoForge on Minecraft 1.20.5-1.20.6.
   plain JSON files.
 
 ![The config screen, with a tab's sections](docs/assets/sections_config.png)
-Open the config screen from the mod list on NeoForge, or through [Mod Menu](https://modrinth.com/mod/modmenu)
+Open the config screen from the mod list on Forge and NeoForge, or through [Mod Menu](https://modrinth.com/mod/modmenu)
 on Fabric. Without Mod Menu on Fabric /morecreativesections command is added.
 
 ## Adding your own sections
@@ -35,7 +35,7 @@ No code is needed. Put a file at `assets/<namespace>/creative_sections/<path>.js
 Its header is a 162x18 texture at `assets/<namespace>/textures/gui/creative_sections/<path>.png`. Everything else, from
 animated art to groups in the config screen, is in [docs/sections.md](docs/sections.md).
 
-- List items by id, by tag, or with components, such as a battery that is already charged.
+- List items by id, by tag, or with NBT, such as a battery that is already charged.
 - Give a section its own header art, and its own slot or row background, animated with a `.mcmeta` file like any vanilla
   texture.
 - Replace or remove any built-in section, and group your tabs together in the config screen.
@@ -84,6 +84,12 @@ dependencies {
     // CurseForge
     modImplementation "curse.maven:more-creative-sections-1857079:<file-id>"
 
+    // Forge (ForgeGradle)
+    // Modrinth
+    implementation "maven.modrinth:more-creative-sections:<version>+<mc_version>-forge"
+    // CurseForge
+    implementation "curse.maven:more-creative-sections-1857079:<file-id>"
+
     // NeoForge (ModDevGradle or NeoGradle)
     // Modrinth
     implementation "maven.modrinth:more-creative-sections:<version>+<mc_version>-neoforge"
@@ -94,7 +100,7 @@ dependencies {
 
 | Fill in | Where to find it |
 |---|---|
-| Modrinth `<version>` and `<mc_version>` | The mod version and Minecraft version of the file on Modrinth, for example `1.0.0` and `1.20.5` |
+| Modrinth `<version>` and `<mc_version>` | The mod version and Minecraft version of the file on Modrinth, for example `1.0.0` and `1.20.3` |
 | CurseForge `<file-id>` | The number at the end of the address of the file's page, for your loader and Minecraft version |
 
 ### Datagen example
@@ -136,13 +142,13 @@ word. Groups work the same through `CreativeSections.registerGroups`.
 
 ## Building
 
-You need JDK 21.
+You need JDK 17.
 
 ```
 ./gradlew build
 ```
 
-The jars are in `fabric/build/libs` and `neoforge/build/libs`. The tasks for datagen and for running
+The jars are in `fabric/build/libs`, `forge/build/libs` and `neoforge/build/libs`. The tasks for datagen and for running
 the game are listed in [docs/sections.md](docs/sections.md#working-on-this-mod).
 
 ## License

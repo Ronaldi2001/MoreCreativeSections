@@ -6,9 +6,7 @@
     "minecraft:skull_banner_pattern",
     "minecraft:mojang_banner_pattern",
     "minecraft:globe_banner_pattern",
-    "minecraft:piglin_banner_pattern",
-    "minecraft:flow_banner_pattern",
-    "minecraft:guster_banner_pattern"
+    "minecraft:piglin_banner_pattern"
   ],
   "order": 5000,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/banner_patterns.png",
