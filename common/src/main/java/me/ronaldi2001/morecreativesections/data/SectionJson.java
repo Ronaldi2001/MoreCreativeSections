@@ -6,15 +6,12 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonPrimitive;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.serialization.JsonOps;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
 import me.ronaldi2001.morecreativesections.api.SectionEntry;
-import net.minecraft.Util;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
@@ -157,7 +154,11 @@ public final class SectionJson {
         if (title.isJsonPrimitive()) {
             return Component.translatable(title.getAsString());
         }
-        return Util.getOrThrow(ComponentSerialization.CODEC.parse(JsonOps.INSTANCE, title), JsonParseException::new);
+        final Component component = Component.Serializer.fromJson(title);
+        if (component == null) {
+            throw new JsonParseException("Not a text component: " + title);
+        }
+        return component;
     }
 
     static JsonElement writeTitle(Component title) {
@@ -166,8 +167,7 @@ public final class SectionJson {
                 && contents.getFallback() == null && title.getStyle().isEmpty() && title.getSiblings().isEmpty()) {
             return new JsonPrimitive(contents.getKey());
         }
-        final JsonElement json = Util.getOrThrow(ComponentSerialization.CODEC.encodeStart(JsonOps.INSTANCE, title),
-                IllegalStateException::new);
+        final JsonElement json = Component.Serializer.toJsonTree(title);
         if (json.isJsonPrimitive()) {
             final JsonObject literal = new JsonObject();
             literal.add("text", json);

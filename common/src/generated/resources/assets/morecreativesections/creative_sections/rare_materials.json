@@ -14,8 +14,7 @@
     "minecraft:popped_chorus_fruit",
     "minecraft:echo_shard",
     "minecraft:disc_fragment_5",
-    "minecraft:experience_bottle",
-    "minecraft:trial_key"
+    "minecraft:experience_bottle"
   ],
   "order": 4700,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/rare_materials.png",

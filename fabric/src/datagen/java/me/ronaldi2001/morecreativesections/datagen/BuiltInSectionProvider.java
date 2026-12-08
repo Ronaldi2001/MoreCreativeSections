@@ -118,11 +118,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.POLISHED_DEEPSLATE, Items.POLISHED_DEEPSLATE_STAIRS, Items.POLISHED_DEEPSLATE_SLAB, Items.POLISHED_DEEPSLATE_WALL,
                         Items.DEEPSLATE_BRICKS, Items.CRACKED_DEEPSLATE_BRICKS, Items.DEEPSLATE_BRICK_STAIRS, Items.DEEPSLATE_BRICK_SLAB,
                         Items.DEEPSLATE_BRICK_WALL, Items.DEEPSLATE_TILES, Items.CRACKED_DEEPSLATE_TILES, Items.DEEPSLATE_TILE_STAIRS,
-                        Items.DEEPSLATE_TILE_SLAB, Items.DEEPSLATE_TILE_WALL, Items.REINFORCED_DEEPSLATE, Items.TUFF,
-                        Items.TUFF_STAIRS, Items.TUFF_SLAB, Items.TUFF_WALL, Items.CHISELED_TUFF,
-                        Items.POLISHED_TUFF, Items.POLISHED_TUFF_STAIRS, Items.POLISHED_TUFF_SLAB, Items.POLISHED_TUFF_WALL,
-                        Items.TUFF_BRICKS, Items.TUFF_BRICK_STAIRS, Items.TUFF_BRICK_SLAB, Items.TUFF_BRICK_WALL,
-                        Items.CHISELED_TUFF_BRICKS
+                        Items.DEEPSLATE_TILE_SLAB, Items.DEEPSLATE_TILE_WALL, Items.REINFORCED_DEEPSLATE, Items.TUFF
                 ));
         section(BUILDING_BLOCKS, "bricks", "bricks", 0xFFA183,
                 List.of(
@@ -153,24 +149,24 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                 ));
         section(BUILDING_BLOCKS, "copper", "copper", 0x7FE6C2,
                 List.of(
-                        Items.COPPER_BLOCK, Items.CHISELED_COPPER, Items.COPPER_GRATE, Items.CUT_COPPER,
-                        Items.CUT_COPPER_STAIRS, Items.CUT_COPPER_SLAB, Items.COPPER_DOOR, Items.COPPER_TRAPDOOR,
-                        Items.COPPER_BULB, Items.EXPOSED_COPPER, Items.EXPOSED_CHISELED_COPPER, Items.EXPOSED_COPPER_GRATE,
-                        Items.EXPOSED_CUT_COPPER, Items.EXPOSED_CUT_COPPER_STAIRS, Items.EXPOSED_CUT_COPPER_SLAB, Items.EXPOSED_COPPER_DOOR,
-                        Items.EXPOSED_COPPER_TRAPDOOR, Items.EXPOSED_COPPER_BULB, Items.WEATHERED_COPPER, Items.WEATHERED_CHISELED_COPPER,
-                        Items.WEATHERED_COPPER_GRATE, Items.WEATHERED_CUT_COPPER, Items.WEATHERED_CUT_COPPER_STAIRS, Items.WEATHERED_CUT_COPPER_SLAB,
-                        Items.WEATHERED_COPPER_DOOR, Items.WEATHERED_COPPER_TRAPDOOR, Items.WEATHERED_COPPER_BULB, Items.OXIDIZED_COPPER,
-                        Items.OXIDIZED_CHISELED_COPPER, Items.OXIDIZED_COPPER_GRATE, Items.OXIDIZED_CUT_COPPER, Items.OXIDIZED_CUT_COPPER_STAIRS,
-                        Items.OXIDIZED_CUT_COPPER_SLAB, Items.OXIDIZED_COPPER_DOOR, Items.OXIDIZED_COPPER_TRAPDOOR, Items.OXIDIZED_COPPER_BULB,
-                        Items.WAXED_COPPER_BLOCK, Items.WAXED_CHISELED_COPPER, Items.WAXED_COPPER_GRATE, Items.WAXED_CUT_COPPER,
-                        Items.WAXED_CUT_COPPER_STAIRS, Items.WAXED_CUT_COPPER_SLAB, Items.WAXED_COPPER_DOOR, Items.WAXED_COPPER_TRAPDOOR,
-                        Items.WAXED_COPPER_BULB, Items.WAXED_EXPOSED_COPPER, Items.WAXED_EXPOSED_CHISELED_COPPER, Items.WAXED_EXPOSED_COPPER_GRATE,
-                        Items.WAXED_EXPOSED_CUT_COPPER, Items.WAXED_EXPOSED_CUT_COPPER_STAIRS, Items.WAXED_EXPOSED_CUT_COPPER_SLAB, Items.WAXED_EXPOSED_COPPER_DOOR,
-                        Items.WAXED_EXPOSED_COPPER_TRAPDOOR, Items.WAXED_EXPOSED_COPPER_BULB, Items.WAXED_WEATHERED_COPPER, Items.WAXED_WEATHERED_CHISELED_COPPER,
-                        Items.WAXED_WEATHERED_COPPER_GRATE, Items.WAXED_WEATHERED_CUT_COPPER, Items.WAXED_WEATHERED_CUT_COPPER_STAIRS, Items.WAXED_WEATHERED_CUT_COPPER_SLAB,
-                        Items.WAXED_WEATHERED_COPPER_DOOR, Items.WAXED_WEATHERED_COPPER_TRAPDOOR, Items.WAXED_WEATHERED_COPPER_BULB, Items.WAXED_OXIDIZED_COPPER,
-                        Items.WAXED_OXIDIZED_CHISELED_COPPER, Items.WAXED_OXIDIZED_COPPER_GRATE, Items.WAXED_OXIDIZED_CUT_COPPER, Items.WAXED_OXIDIZED_CUT_COPPER_STAIRS,
-                        Items.WAXED_OXIDIZED_CUT_COPPER_SLAB, Items.WAXED_OXIDIZED_COPPER_DOOR, Items.WAXED_OXIDIZED_COPPER_TRAPDOOR, Items.WAXED_OXIDIZED_COPPER_BULB
+                        Items.COPPER_BLOCK, Items.CUT_COPPER,
+                        Items.CUT_COPPER_STAIRS, Items.CUT_COPPER_SLAB,
+                        Items.EXPOSED_COPPER,
+                        Items.EXPOSED_CUT_COPPER, Items.EXPOSED_CUT_COPPER_STAIRS, Items.EXPOSED_CUT_COPPER_SLAB,
+                        Items.WEATHERED_COPPER,
+                        Items.WEATHERED_CUT_COPPER, Items.WEATHERED_CUT_COPPER_STAIRS, Items.WEATHERED_CUT_COPPER_SLAB,
+                        Items.OXIDIZED_COPPER,
+                        Items.OXIDIZED_CUT_COPPER, Items.OXIDIZED_CUT_COPPER_STAIRS,
+                        Items.OXIDIZED_CUT_COPPER_SLAB,
+                        Items.WAXED_COPPER_BLOCK, Items.WAXED_CUT_COPPER,
+                        Items.WAXED_CUT_COPPER_STAIRS, Items.WAXED_CUT_COPPER_SLAB,
+                        Items.WAXED_EXPOSED_COPPER,
+                        Items.WAXED_EXPOSED_CUT_COPPER, Items.WAXED_EXPOSED_CUT_COPPER_STAIRS, Items.WAXED_EXPOSED_CUT_COPPER_SLAB,
+                        Items.WAXED_WEATHERED_COPPER,
+                        Items.WAXED_WEATHERED_CUT_COPPER, Items.WAXED_WEATHERED_CUT_COPPER_STAIRS, Items.WAXED_WEATHERED_CUT_COPPER_SLAB,
+                        Items.WAXED_OXIDIZED_COPPER,
+                        Items.WAXED_OXIDIZED_CUT_COPPER, Items.WAXED_OXIDIZED_CUT_COPPER_STAIRS,
+                        Items.WAXED_OXIDIZED_CUT_COPPER_SLAB
                 ));
     }
 
@@ -300,7 +296,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(NATURAL_BLOCKS, "plants", "plants", 0xFFF07A,
                 List.of(
                         Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.CRIMSON_FUNGUS, Items.WARPED_FUNGUS,
-                        Items.SHORT_GRASS, Items.FERN, Items.DEAD_BUSH, Items.DANDELION,
+                        Items.GRASS, Items.FERN, Items.DEAD_BUSH, Items.DANDELION,
                         Items.POPPY, Items.BLUE_ORCHID, Items.ALLIUM, Items.AZURE_BLUET,
                         Items.RED_TULIP, Items.ORANGE_TULIP, Items.WHITE_TULIP, Items.PINK_TULIP,
                         Items.OXEYE_DAISY, Items.CORNFLOWER, Items.LILY_OF_THE_VALLEY, Items.TORCHFLOWER,
@@ -342,9 +338,8 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                 List.of(
                         Items.TORCH, Items.SOUL_TORCH, Items.REDSTONE_TORCH, Items.LANTERN,
                         Items.SOUL_LANTERN, Items.CHAIN, Items.END_ROD, Items.SEA_LANTERN,
-                        Items.REDSTONE_LAMP, Items.COPPER_BULB, Items.EXPOSED_COPPER_BULB, Items.WEATHERED_COPPER_BULB,
-                        Items.OXIDIZED_COPPER_BULB, Items.WAXED_COPPER_BULB, Items.WAXED_EXPOSED_COPPER_BULB, Items.WAXED_WEATHERED_COPPER_BULB,
-                        Items.WAXED_OXIDIZED_COPPER_BULB, Items.GLOWSTONE, Items.SHROOMLIGHT, Items.OCHRE_FROGLIGHT,
+                        Items.REDSTONE_LAMP,
+                        Items.GLOWSTONE, Items.SHROOMLIGHT, Items.OCHRE_FROGLIGHT,
                         Items.VERDANT_FROGLIGHT, Items.PEARLESCENT_FROGLIGHT, Items.CRYING_OBSIDIAN, Items.GLOW_LICHEN,
                         Items.MAGMA_BLOCK
                 ));
@@ -424,8 +419,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(REDSTONE_BLOCKS, "redstone", "redstone", 0xFF9C8C,
                 List.of(
                         Items.REDSTONE, Items.REDSTONE_TORCH, Items.REDSTONE_BLOCK,
-                        Items.REPEATER, Items.COMPARATOR, Items.WAXED_COPPER_BULB,
-                        Items.WAXED_EXPOSED_COPPER_BULB, Items.WAXED_WEATHERED_COPPER_BULB, Items.WAXED_OXIDIZED_COPPER_BULB,
+                        Items.REPEATER, Items.COMPARATOR,
                         Items.REDSTONE_LAMP, Items.REDSTONE_ORE
                 ));
 
@@ -443,7 +437,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(REDSTONE_BLOCKS, "mechanisms", "mechanisms", 0xF2C47E,
                 List.of(
                         Items.PISTON, Items.STICKY_PISTON, Items.SLIME_BLOCK, Items.HONEY_BLOCK,
-                        Items.DISPENSER, Items.DROPPER, Items.CRAFTER, Items.HOPPER,
+                        Items.DISPENSER, Items.DROPPER, Items.HOPPER,
                         Items.CHEST, Items.BARREL, Items.CHISELED_BOOKSHELF, Items.FURNACE,
                         Items.TRAPPED_CHEST, Items.JUKEBOX, Items.DECORATED_POT, Items.NOTE_BLOCK,
                         Items.COMPOSTER, Items.CAULDRON, Items.OAK_DOOR, Items.IRON_DOOR,
@@ -612,8 +606,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.PRISMARINE_SHARD, Items.PRISMARINE_CRYSTALS, Items.NAUTILUS_SHELL, Items.HEART_OF_THE_SEA,
                         Items.FIRE_CHARGE, Items.BLAZE_ROD,
                         Items.NETHER_STAR, Items.ENDER_PEARL, Items.ENDER_EYE, Items.SHULKER_SHELL,
-                        Items.POPPED_CHORUS_FRUIT, Items.ECHO_SHARD, Items.DISC_FRAGMENT_5, Items.EXPERIENCE_BOTTLE,
-                        Items.TRIAL_KEY
+                        Items.POPPED_CHORUS_FRUIT, Items.ECHO_SHARD, Items.DISC_FRAGMENT_5, Items.EXPERIENCE_BOTTLE
                 ));
 
         section(INGREDIENTS, "dyes", "dyes", 0xFFFFFF,
@@ -709,7 +702,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
 
         section(SPAWN_EGGS, "monsters", "monsters", 0xFFB0B0,
                 List.of(
-                        Items.BREEZE_SPAWN_EGG, Items.CAVE_SPIDER_SPAWN_EGG, Items.CREEPER_SPAWN_EGG, Items.ENDERMAN_SPAWN_EGG,
+                        Items.CAVE_SPIDER_SPAWN_EGG, Items.CREEPER_SPAWN_EGG, Items.ENDERMAN_SPAWN_EGG,
                         Items.ENDERMITE_SPAWN_EGG, Items.SHULKER_SPAWN_EGG, Items.SILVERFISH_SPAWN_EGG, Items.SLIME_SPAWN_EGG,
                         Items.SPIDER_SPAWN_EGG, Items.WARDEN_SPAWN_EGG, Items.WITCH_SPAWN_EGG
                 ));

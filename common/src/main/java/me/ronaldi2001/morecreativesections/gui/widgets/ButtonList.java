@@ -40,10 +40,36 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
     public ButtonList(int x, int y, int rowsWidth, int height, Scrollbar scrollbar) {
 
         super(Minecraft.getInstance(), scrollbar == null ? rowsWidth : rowsWidth + scrollbar.gap() + GROOVE_WIDTH,
-                height, y, ROW_SPACING);
+                height, y, y + height, ROW_SPACING);
         this.scrollbar = scrollbar;
-        setX(x);
+        setLeftPos(x);
         setRenderBackground(false);
+    }
+
+    // Where the list is. The vanilla list keeps these to itself.
+    public int getX() {
+
+        return x0;
+    }
+
+    public int getY() {
+
+        return y0;
+    }
+
+    public int getWidth() {
+
+        return width;
+    }
+
+    public int getRight() {
+
+        return x1;
+    }
+
+    public int getBottom() {
+
+        return y1;
     }
 
     // Whether a list of this height needs to scroll to show this many rows.
