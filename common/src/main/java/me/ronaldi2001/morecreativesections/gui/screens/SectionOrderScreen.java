@@ -92,7 +92,7 @@ class SectionOrderScreen extends Screen {
         panelWidth = PADDING * 2 + ROW_WIDTH + (scrolls ? SCROLLBAR_GAP + ButtonList.GROOVE_WIDTH : 0);
         left = (width - panelWidth) / 2;
 
-        final double scroll = orderList == null ? 0 : orderList.getScrollAmount();
+        final double scroll = orderList == null ? 0 : orderList.scrollAmount();
         orderList = new OrderList(left + PADDING, listTop, listHeight,
                 scrolls ? new ButtonList.Scrollbar(SCROLLBAR_GAP, 4, listHeight - 8) : null);
         headers.clear();
@@ -333,9 +333,9 @@ class SectionOrderScreen extends Screen {
                 return;
             }
             if (dragY < getY() + HEIGHT / 2.0) {
-                setScrollAmount(getScrollAmount() - DRAG_SCROLL);
+                setScrollAmount(scrollAmount() - DRAG_SCROLL);
             } else if (dragY > getBottom() - HEIGHT / 2.0) {
-                setScrollAmount(getScrollAmount() + DRAG_SCROLL);
+                setScrollAmount(scrollAmount() + DRAG_SCROLL);
             } else {
                 return;
             }

@@ -128,7 +128,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                 List.of(
                         Items.BRICKS, Items.BRICK_STAIRS, Items.BRICK_SLAB, Items.BRICK_WALL,
                         Items.PACKED_MUD, Items.MUD_BRICKS, Items.MUD_BRICK_STAIRS, Items.MUD_BRICK_SLAB,
-                        Items.MUD_BRICK_WALL, Items.SANDSTONE, Items.SANDSTONE_STAIRS, Items.SANDSTONE_SLAB,
+                        Items.MUD_BRICK_WALL, Items.RESIN_BLOCK, Items.RESIN_BRICKS, Items.RESIN_BRICK_STAIRS, Items.RESIN_BRICK_SLAB, Items.RESIN_BRICK_WALL, Items.CHISELED_RESIN_BRICKS, Items.SANDSTONE, Items.SANDSTONE_STAIRS, Items.SANDSTONE_SLAB,
                         Items.SANDSTONE_WALL, Items.CHISELED_SANDSTONE, Items.SMOOTH_SANDSTONE, Items.SMOOTH_SANDSTONE_STAIRS,
                         Items.SMOOTH_SANDSTONE_SLAB, Items.CUT_SANDSTONE, Items.CUT_STANDSTONE_SLAB, Items.RED_SANDSTONE,
                         Items.RED_SANDSTONE_STAIRS, Items.RED_SANDSTONE_SLAB, Items.RED_SANDSTONE_WALL, Items.CHISELED_RED_SANDSTONE,
@@ -303,7 +303,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.SHORT_GRASS, Items.FERN, Items.DEAD_BUSH, Items.DANDELION,
                         Items.POPPY, Items.BLUE_ORCHID, Items.ALLIUM, Items.AZURE_BLUET,
                         Items.RED_TULIP, Items.ORANGE_TULIP, Items.WHITE_TULIP, Items.PINK_TULIP,
-                        Items.OXEYE_DAISY, Items.CORNFLOWER, Items.LILY_OF_THE_VALLEY, Items.TORCHFLOWER,
+                        Items.OXEYE_DAISY, Items.CORNFLOWER, Items.LILY_OF_THE_VALLEY, Items.TORCHFLOWER, Items.OPEN_EYEBLOSSOM, Items.CLOSED_EYEBLOSSOM,
                         Items.WITHER_ROSE, Items.PINK_PETALS, Items.SPORE_BLOSSOM, Items.BAMBOO,
                         Items.SUGAR_CANE, Items.CACTUS, Items.CRIMSON_ROOTS, Items.WARPED_ROOTS,
                         Items.NETHER_SPROUTS, Items.WEEPING_VINES, Items.TWISTING_VINES, Items.VINE,
@@ -608,7 +608,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.EGG, Items.LEATHER, Items.RABBIT_HIDE, Items.HONEYCOMB,
                         Items.INK_SAC, Items.GLOW_INK_SAC, Items.TURTLE_SCUTE, Items.ARMADILLO_SCUTE,
                         Items.SLIME_BALL, Items.CLAY_BALL, Items.BOWL, Items.BRICK,
-                        Items.NETHER_BRICK, Items.PAPER, Items.BOOK, Items.FIREWORK_STAR,
+                        Items.NETHER_BRICK, Items.RESIN_BRICK, Items.RESIN_CLUMP, Items.PAPER, Items.BOOK, Items.FIREWORK_STAR,
                         Items.GLASS_BOTTLE
                 ));
 

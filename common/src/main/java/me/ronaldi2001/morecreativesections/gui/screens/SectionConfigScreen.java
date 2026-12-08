@@ -202,8 +202,8 @@ public class SectionConfigScreen extends Screen {
         contentLeft = left + PADDING + sidebarWidth + tabBar + COLUMN_GAP;
 
         // The widgets are rebuilt when anything is opened or the window resized, so the scroll positions carry over.
-        final double tabScroll = tabList == null ? 0 : tabList.getScrollAmount();
-        final double sectionScroll = sectionList == null ? 0 : sectionList.getScrollAmount();
+        final double tabScroll = tabList == null ? 0 : tabList.scrollAmount();
+        final double sectionScroll = sectionList == null ? 0 : sectionList.scrollAmount();
 
         // The tab list sits inside its inset, with the scrollbar beside it.
         final int tabWidth = sidebarWidth - 2;
@@ -293,7 +293,7 @@ public class SectionConfigScreen extends Screen {
                     button.setMessage(ModeText.label(next));
                     button.setTooltip(ModeText.tooltip(next));
                     edit.active = next == SortMode.CUSTOM;
-                    final double scroll = sectionList.getScrollAmount();
+                    final double scroll = sectionList.scrollAmount();
                     removeWidget(sectionList);
                     addSectionList(scroll);
                 })

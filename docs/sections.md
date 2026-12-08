@@ -124,7 +124,7 @@ any time. Every other package (`gui`, `data`, `config`, `mixin`, `platform`) is 
 | `allDatagen`                                                   | Runs both datagen tasks below. They run through Fabric, and every loader uses what they write. |
 | `sectionDatagen`                                               | Writes vanilla's sections from `BuiltInSectionProvider` into `common/src/generated/resources`. |
 | `testmodDatagen`                                               | Writes the test mod's sections into `common/src/testmod/generated`.                            |
-| `:fabric:runClient`, `:neoforge:runClient` | Start the game with the test mod in it.                                                        |
+| `:fabric:runClient`, `:neoforge:runClient`, `:forge:runClient` | Start the game with the test mod in it.                                                        |
 
 The test mod is shared in `common/src/testmod`, with one class per example tab, and each loader has a small class which
 registers it in its own `src/testmod`. It is never part of a built jar.

@@ -1,6 +1,7 @@
 package me.ronaldi2001.morecreativesections.gui;
 
 import net.minecraft.util.ARGB;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.client.renderer.RenderType;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -11,11 +12,10 @@ import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
+import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.PngInfo;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -38,6 +38,10 @@ public final class SectionTextures {
     private static final Map<Key, Optional<Animation>> ANIMATIONS = new HashMap<>();
     // How far the animations which wait to be pointed at have got.
     private static final Map<Object, Playback> PLAYBACKS = new HashMap<>();
+
+    // Only ever read, so writing one gives nothing of use.
+    private static final MetadataSectionType<Meta> META = new MetadataSectionType<>("animation", ExtraCodecs.JSON.xmap(
+            SectionTextures::readMeta, meta -> new JsonObject()));
 
     private SectionTextures() {
     }
@@ -168,7 +172,7 @@ public final class SectionTextures {
             return Optional.empty();
         }
         try (InputStream stream = resource.get().open()) {
-            final Optional<Meta> meta = resource.get().metadata().getSection(Serializer.INSTANCE);
+            final Optional<Meta> meta = resource.get().metadata().getSection(META);
             if (meta.isEmpty()) {
                 return Optional.empty();
             }
@@ -245,36 +249,27 @@ public final class SectionTextures {
                         Optional<Integer> stillFrame) {
     }
 
-    private enum Serializer implements MetadataSectionSerializer<Meta> {
-        INSTANCE;
+    private static Meta readMeta(JsonElement animation) {
 
-        @Override
-        public @NotNull String getMetadataSectionName() {
+        final JsonObject json = GsonHelper.convertToJsonObject(animation, "animation");
 
-            return "animation";
-        }
-
-        @Override
-        public @NotNull Meta fromJson(@NotNull JsonObject json) {
-
-            final int frameTime = Math.max(1, GsonHelper.getAsInt(json, "frametime", 1));
-            final List<Frame> frames = new ArrayList<>();
-            if (json.has("frames")) {
-                for (JsonElement element : GsonHelper.getAsJsonArray(json, "frames")) {
-                    if (element.isJsonObject()) {
-                        final JsonObject frame = element.getAsJsonObject();
-                        frames.add(new Frame(GsonHelper.getAsInt(frame, "index"), GsonHelper.getAsInt(frame, "time", frameTime)));
-                    } else {
-                        frames.add(new Frame(GsonHelper.convertToInt(element, "frame"), frameTime));
-                    }
+        final int frameTime = Math.max(1, GsonHelper.getAsInt(json, "frametime", 1));
+        final List<Frame> frames = new ArrayList<>();
+        if (json.has("frames")) {
+            for (JsonElement element : GsonHelper.getAsJsonArray(json, "frames")) {
+                if (element.isJsonObject()) {
+                    final JsonObject frame = element.getAsJsonObject();
+                    frames.add(new Frame(GsonHelper.getAsInt(frame, "index"), GsonHelper.getAsInt(frame, "time", frameTime)));
+                } else {
+                    frames.add(new Frame(GsonHelper.convertToInt(element, "frame"), frameTime));
                 }
             }
-            // Anything but a number is passed over, so a mistake here does not cost the whole animation.
-            final Optional<Integer> stillFrame = GsonHelper.isNumberValue(json, "still_frame")
-                    ? Optional.of(GsonHelper.getAsInt(json, "still_frame"))
-                    : Optional.empty();
-            return new Meta(GsonHelper.getAsInt(json, "width", 0), GsonHelper.getAsInt(json, "height", 0), frameTime,
-                    GsonHelper.getAsBoolean(json, "interpolate", false), frames, stillFrame);
         }
+        // Anything but a number is passed over, so a mistake here does not cost the whole animation.
+        final Optional<Integer> stillFrame = GsonHelper.isNumberValue(json, "still_frame")
+                ? Optional.of(GsonHelper.getAsInt(json, "still_frame"))
+                : Optional.empty();
+        return new Meta(GsonHelper.getAsInt(json, "width", 0), GsonHelper.getAsInt(json, "height", 0), frameTime,
+                GsonHelper.getAsBoolean(json, "interpolate", false), frames, stillFrame);
     }
 }

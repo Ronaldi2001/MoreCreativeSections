@@ -6,6 +6,7 @@ import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.api.CreativeGroup;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
 import me.ronaldi2001.morecreativesections.api.CreativeSections;
+import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -28,7 +29,7 @@ public class DataReloadListener extends SimpleJsonResourceReloadListener<JsonEle
 
     public DataReloadListener(Runnable afterLoad) {
 
-        super(ExtraCodecs.JSON, SectionJson.DIRECTORY);
+        super(ExtraCodecs.JSON, FileToIdConverter.json(SectionJson.DIRECTORY));
         this.afterLoad = afterLoad;
     }
 
@@ -62,7 +63,7 @@ public class DataReloadListener extends SimpleJsonResourceReloadListener<JsonEle
     private static List<CreativeGroup> readGroups(ResourceManager resources) {
 
         final Map<ResourceLocation, JsonElement> files = new HashMap<>();
-        scanDirectory(resources, GroupJson.DIRECTORY, JsonOps.INSTANCE, ExtraCodecs.JSON, files);
+        scanDirectory(resources, FileToIdConverter.json(GroupJson.DIRECTORY), JsonOps.INSTANCE, ExtraCodecs.JSON, files);
         // As with sections, groups made in code are the bottom layer, and a file with the same id replaces or removes one.
         final Map<ResourceLocation, CreativeGroup> byId = CreativeSections.collectGroups();
         files.forEach((id, json) -> {

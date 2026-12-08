@@ -54,9 +54,9 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
 
     // The rows start 4 down and are 2 shorter than their spacing, so the end of the list needs 2 more to match.
     @Override
-    protected int getMaxPosition() {
+    protected int contentHeight() {
 
-        return super.getMaxPosition() + END_PADDING;
+        return super.contentHeight() + END_PADDING;
     }
 
     public void add(AbstractButton button, int indent) {
@@ -82,7 +82,7 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
 
     private boolean isOverScroller(double mouseX, double mouseY) {
 
-        return scrollbar != null && getMaxScroll() > 0
+        return scrollbar != null && maxScrollAmount() > 0
                 && mouseX >= grooveLeft() && mouseX < grooveLeft() + GROOVE_WIDTH
                 && mouseY >= grooveTop() && mouseY < grooveTop() + scrollbar.height();
     }
@@ -100,7 +100,7 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
     // Puts the rows in the order of these buttons. The rows themselves are kept, so focus stays with them.
     public void reorder(List<? extends AbstractButton> order) {
 
-        final double scroll = getScrollAmount();
+        final double scroll = scrollAmount();
         final List<Row> rows = new ArrayList<>(children());
         clearEntries();
         order.forEach(button -> rows.stream()
@@ -158,8 +158,8 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
         }
         graphics.blit(RenderType::guiTextured, GROOVE_TEXTURE, x, y + length - end, GROOVE_U, GROOVE_V + GROOVE_HEIGHT - end, GROOVE_WIDTH, end, 256, 256);
 
-        final boolean scrolls = getMaxScroll() > 0;
-        final int offset = scrolls ? (int) (scrollerTravel() * getScrollAmount() / getMaxScroll()) : 0;
+        final boolean scrolls = maxScrollAmount() > 0;
+        final int offset = scrolls ? (int) (scrollerTravel() * scrollAmount() / maxScrollAmount()) : 0;
         graphics.blitSprite(RenderType::guiTextured, scrolls ? SCROLLER : SCROLLER_DISABLED, x + 1, y + 1 + offset, SCROLLER_WIDTH, SCROLLER_HEIGHT);
     }
 
@@ -172,7 +172,7 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
     private void dragScroller(double mouseY) {
 
         final double position = (mouseY - grooveTop() - 1 - SCROLLER_HEIGHT / 2.0) / scrollerTravel();
-        setScrollAmount(position * getMaxScroll());
+        setScrollAmount(position * maxScrollAmount());
     }
 
     @Override
@@ -209,7 +209,7 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
     }
 
     @Override
-    protected int getScrollbarPosition() {
+    protected int scrollBarX() {
 
         return scrollbar == null ? getRight() : grooveLeft();
     }
