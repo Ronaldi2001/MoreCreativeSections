@@ -1,7 +1,7 @@
 package me.ronaldi2001.morecreativesections.api;
 
 import com.google.gson.JsonElement;
-import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -385,7 +385,7 @@ public final class CreativeSection {
          * Adds only the variants of an item which have exactly these components. They are claimed ahead of sections
          * asking for the item as a whole.
          */
-        public Builder item(ItemLike item, DataComponentPredicate components) {
+        public Builder item(ItemLike item, DataComponentExactPredicate components) {
 
             entries.add(SectionEntry.item(idOf(item), Objects.requireNonNull(components, "components")));
             return this;
@@ -397,7 +397,7 @@ public final class CreativeSection {
          */
         public Builder item(ItemStack stack) {
 
-            final DataComponentPredicate.Builder components = DataComponentPredicate.builder();
+            final DataComponentExactPredicate.Builder components = DataComponentExactPredicate.builder();
             boolean changed = false;
             for (Map.Entry<DataComponentType<?>, Optional<?>> entry : stack.getComponentsPatch().entrySet()) {
                 if (entry.getValue().isPresent()) {
@@ -433,7 +433,7 @@ public final class CreativeSection {
         }
 
         @SuppressWarnings("unchecked")
-        private static <T> void expect(DataComponentPredicate.Builder builder, DataComponentType<T> type, Object value) {
+        private static <T> void expect(DataComponentExactPredicate.Builder builder, DataComponentType<T> type, Object value) {
 
             builder.expect(type, (T) value);
         }

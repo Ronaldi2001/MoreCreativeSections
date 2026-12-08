@@ -6,6 +6,8 @@
     "minecraft:end_crystal",
     "minecraft:snowball",
     "minecraft:egg",
+    "minecraft:brown_egg",
+    "minecraft:blue_egg",
     "minecraft:wind_charge"
   ],
   "order": 3900,

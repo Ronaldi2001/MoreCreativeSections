@@ -3,7 +3,7 @@ package example.mod.tabs;
 import com.mojang.serialization.Codec;
 import example.mod.ExampleMod;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
-import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -63,7 +63,7 @@ public final class EnergyTab {
                 .slotTexture(ExampleMod.texture("creative_slots/example1"))
                 .items(Items.REDSTONE_BLOCK, Items.COPPER_BLOCK)
                 .build());
-        final DataComponentPredicate full = DataComponentPredicate.builder().expect(ENERGY, FULL).build();
+        final DataComponentExactPredicate full = DataComponentExactPredicate.builder().expect(ENERGY, FULL).build();
         output.accept(CreativeSection.builder(TAB, ExampleMod.id("charged"))
                 .title(Component.literal("Charged"))
                 .header(ExampleMod.header("lighting"))

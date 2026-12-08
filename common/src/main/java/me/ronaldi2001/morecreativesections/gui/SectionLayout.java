@@ -1,7 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui;
 
 import net.minecraft.client.renderer.RenderType;
-import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
 import me.ronaldi2001.morecreativesections.config.SectionConfig;
@@ -251,7 +250,6 @@ public class SectionLayout {
             final Background background = BACKGROUND_ROWS.get(firstVisibleRow + row);
             if (background != null) {
                 // Drawn after the tab's background and before the items. Where it is see through, the tab's slots show.
-                RenderSystem.enableBlend();
                 for (int x = 0; x < ROW_WIDTH; x += background.width()) {
                     final int tileX = left + ROW_X + x;
                     final int tileY = top + ROW_Y + row * ROW_HEIGHT;
@@ -261,7 +259,6 @@ public class SectionLayout {
                             isInside(mouseX, mouseY, tileX, tileY, background.width()),
                             new Tile(background.section(), background.row(), x));
                 }
-                RenderSystem.disableBlend();
             }
             final Header header = headerAt(row);
             if (header != null) {
@@ -275,7 +272,6 @@ public class SectionLayout {
                     final boolean pointed = row == pointedRow;
                     final int buttonX = x + ROW_WIDTH - BUTTON_WIDTH - BUTTON_INSET;
                     final int buttonY = y + (ROW_HEIGHT - BUTTON_HEIGHT) / 2;
-                    RenderSystem.enableBlend();
                     graphics.blitSprite(RenderType::guiTextured, pointed ? BUTTON_HIGHLIGHTED : BUTTON, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
                     ARROWS.computeIfAbsent(header.id(), unused -> new FoldArrow()).draw(graphics,
                             buttonX + BUTTON_WIDTH / 2.0F, buttonY + BUTTON_HEIGHT / 2.0F, !header.isCollapsed(), pointed,

@@ -5,7 +5,6 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.client.renderer.RenderType;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.config.AnimationMode;
 import net.minecraft.Util;
@@ -140,7 +139,6 @@ public final class SectionTextures {
             // The next frame is laid over this one, growing more solid until it takes over.
             final Frame next = animation.frames().get((current + 1) % animation.frames().size());
             if (next.index() != frame.index()) {
-                RenderSystem.enableBlend();
                 drawFrame(graphics, texture, animation, next.index(), x, y, width, height,
                         ARGB.white(into / (float) (frame.time() * TICK_MILLIS)));
             }

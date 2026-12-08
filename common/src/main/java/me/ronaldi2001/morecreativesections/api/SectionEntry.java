@@ -5,7 +5,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import me.ronaldi2001.morecreativesections.Constants;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -31,11 +31,11 @@ public final class SectionEntry {
     private final ResourceLocation id;
     private final boolean tag;
     @Nullable
-    private final DataComponentPredicate expected;
+    private final DataComponentExactPredicate expected;
     @Nullable
     private final JsonElement components;
 
-    private SectionEntry(ResourceLocation id, boolean tag, @Nullable DataComponentPredicate expected,
+    private SectionEntry(ResourceLocation id, boolean tag, @Nullable DataComponentExactPredicate expected,
                          @Nullable JsonElement components) {
 
         this.id = Objects.requireNonNull(id, "id");
@@ -59,7 +59,7 @@ public final class SectionEntry {
      *
      * @param id The id of the item, which need not be installed.
      */
-    public static SectionEntry item(ResourceLocation id, DataComponentPredicate components) {
+    public static SectionEntry item(ResourceLocation id, DataComponentExactPredicate components) {
 
         return new SectionEntry(id, false, Objects.requireNonNull(components, "components"), null);
     }
@@ -76,7 +76,7 @@ public final class SectionEntry {
 
     /**
      * An item with components as they were written in a section file. They can only be understood once in a world, so
-     * this is for the file reader. Mods should use {@link #item(ResourceLocation, DataComponentPredicate)}.
+     * this is for the file reader. Mods should use {@link #item(ResourceLocation, DataComponentExactPredicate)}.
      */
     @ApiStatus.Internal
     public static SectionEntry fromFile(ResourceLocation id, JsonElement components) {
@@ -104,7 +104,7 @@ public final class SectionEntry {
      * @return The components an item must have, as given to a factory, or null.
      */
     @Nullable
-    public DataComponentPredicate expected() {
+    public DataComponentExactPredicate expected() {
 
         return expected;
     }
@@ -155,10 +155,10 @@ public final class SectionEntry {
         if (item.isEmpty()) {
             return null;
         }
-        DataComponentPredicate required = expected;
+        DataComponentExactPredicate required = expected;
         if (components != null) {
             // Only a result with nothing wrong will do, as a partial one would ask for less than was written.
-            final DataResult<DataComponentPredicate> parsed = DataComponentPredicate.CODEC
+            final DataResult<DataComponentExactPredicate> parsed = DataComponentExactPredicate.CODEC
                     .parse(registries.createSerializationContext(JsonOps.INSTANCE), components);
             if (parsed.isError()) {
                 Constants.LOG.debug("Skipping a section entry for {}, as its components are not understood", id);
@@ -166,7 +166,7 @@ public final class SectionEntry {
             }
             required = parsed.getOrThrow();
         }
-        final DataComponentPredicate predicate = required;
+        final DataComponentExactPredicate predicate = required;
         return stack -> stack.is(item.get()) && (predicate == null || predicate.test(stack));
     }
 

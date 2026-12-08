@@ -9,7 +9,7 @@ import com.mojang.serialization.JsonOps;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
 import me.ronaldi2001.morecreativesections.api.SectionEntry;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -135,7 +135,7 @@ public final class SectionJson {
             } else {
                 final JsonObject object = new JsonObject();
                 object.addProperty("id", entry.id().toString());
-                object.add("components", entry.components() != null ? entry.components() : DataComponentPredicate.CODEC
+                object.add("components", entry.components() != null ? entry.components() : DataComponentExactPredicate.CODEC
                         .encodeStart(registries.createSerializationContext(JsonOps.INSTANCE), entry.expected())
                         .getOrThrow(IllegalStateException::new));
                 items.add(object);

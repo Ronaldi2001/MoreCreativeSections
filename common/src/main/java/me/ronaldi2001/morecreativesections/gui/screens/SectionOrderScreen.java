@@ -1,7 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
 import net.minecraft.client.renderer.RenderType;
-import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
 import me.ronaldi2001.morecreativesections.config.AnimationMode;
 import me.ronaldi2001.morecreativesections.gui.Cursor;
@@ -186,7 +185,6 @@ class SectionOrderScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
-        RenderSystem.enableBlend();
         graphics.fill(0, 0, width, height, 0xA0000000);
         graphics.blitSprite(RenderType::guiTextured, SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
         SectionConfigScreen.drawTitle(graphics, font, title, left + PADDING + 1, top + 6);
@@ -395,7 +393,6 @@ class SectionOrderScreen extends Screen {
             SectionConfigScreen.drawHeader(graphics, SectionOrderScreen.this.font, section, getX(), getY(), animation,
                     marked, this);
             if (marked) {
-                RenderSystem.enableBlend();
                 graphics.renderOutline(getX(), getY(), width, HEIGHT, carried == this ? CARRIED_OUTLINE : OUTLINE);
             }
         }

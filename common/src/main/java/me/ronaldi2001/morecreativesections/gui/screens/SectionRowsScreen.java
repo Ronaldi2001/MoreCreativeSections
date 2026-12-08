@@ -1,7 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
 import net.minecraft.client.renderer.RenderType;
-import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.config.SectionConfig;
 import me.ronaldi2001.morecreativesections.gui.Cursor;
 import me.ronaldi2001.morecreativesections.gui.SectionRows;
@@ -213,7 +212,6 @@ class SectionRowsScreen extends Screen {
     @Override
     public void renderBackground(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
-        RenderSystem.enableBlend();
         graphics.fill(0, 0, width, height, 0xA0000000);
         graphics.blitSprite(RenderType::guiTextured, SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
         SectionConfigScreen.drawTitle(graphics, font, title, left + PADDING + 1, top + 6);

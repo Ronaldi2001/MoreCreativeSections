@@ -300,12 +300,12 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(NATURAL_BLOCKS, "plants", "plants", 0xFFF07A,
                 List.of(
                         Items.BROWN_MUSHROOM, Items.RED_MUSHROOM, Items.CRIMSON_FUNGUS, Items.WARPED_FUNGUS,
-                        Items.SHORT_GRASS, Items.FERN, Items.DEAD_BUSH, Items.DANDELION,
+                        Items.SHORT_GRASS, Items.FERN, Items.BUSH, Items.DRY_SHORT_GRASS, Items.DRY_TALL_GRASS, Items.DEAD_BUSH, Items.DANDELION,
                         Items.POPPY, Items.BLUE_ORCHID, Items.ALLIUM, Items.AZURE_BLUET,
                         Items.RED_TULIP, Items.ORANGE_TULIP, Items.WHITE_TULIP, Items.PINK_TULIP,
                         Items.OXEYE_DAISY, Items.CORNFLOWER, Items.LILY_OF_THE_VALLEY, Items.TORCHFLOWER, Items.OPEN_EYEBLOSSOM, Items.CLOSED_EYEBLOSSOM,
-                        Items.WITHER_ROSE, Items.PINK_PETALS, Items.SPORE_BLOSSOM, Items.BAMBOO,
-                        Items.SUGAR_CANE, Items.CACTUS, Items.CRIMSON_ROOTS, Items.WARPED_ROOTS,
+                        Items.WITHER_ROSE, Items.PINK_PETALS, Items.WILDFLOWERS, Items.LEAF_LITTER, Items.FIREFLY_BUSH, Items.SPORE_BLOSSOM, Items.BAMBOO,
+                        Items.SUGAR_CANE, Items.CACTUS, Items.CACTUS_FLOWER, Items.CRIMSON_ROOTS, Items.WARPED_ROOTS,
                         Items.NETHER_SPROUTS, Items.WEEPING_VINES, Items.TWISTING_VINES, Items.VINE,
                         Items.TALL_GRASS, Items.LARGE_FERN, Items.SUNFLOWER, Items.LILAC,
                         Items.ROSE_BUSH, Items.PEONY, Items.PITCHER_PLANT, Items.BIG_DRIPLEAF,
@@ -545,7 +545,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(COMBAT, "throwables", "throwables", 0xFFE066,
                 List.of(
                         Items.TOTEM_OF_UNDYING, Items.TNT, Items.END_CRYSTAL, Items.SNOWBALL,
-                        Items.EGG, Items.WIND_CHARGE
+                        Items.EGG, Items.BROWN_EGG, Items.BLUE_EGG, Items.WIND_CHARGE
                 ));
     }
 
@@ -605,7 +605,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                 List.of(
                         Items.STICK, Items.FLINT, Items.WHEAT, Items.BONE,
                         Items.BONE_MEAL, Items.STRING, Items.FEATHER, Items.SNOWBALL,
-                        Items.EGG, Items.LEATHER, Items.RABBIT_HIDE, Items.HONEYCOMB,
+                        Items.EGG, Items.BROWN_EGG, Items.BLUE_EGG, Items.LEATHER, Items.RABBIT_HIDE, Items.HONEYCOMB,
                         Items.INK_SAC, Items.GLOW_INK_SAC, Items.TURTLE_SCUTE, Items.ARMADILLO_SCUTE,
                         Items.SLIME_BALL, Items.CLAY_BALL, Items.BOWL, Items.BRICK,
                         Items.NETHER_BRICK, Items.RESIN_BRICK, Items.RESIN_CLUMP, Items.PAPER, Items.BOOK, Items.FIREWORK_STAR,

@@ -1,7 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.widgets;
 
 import net.minecraft.client.renderer.RenderType;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -64,7 +63,6 @@ public class FoldArrow {
         final Middle middle = MIDDLES.computeIfAbsent(Minecraft.getInstance().getGuiSprites().getSprite(sprite).contents(),
                 FoldArrow::measure);
 
-        RenderSystem.enableBlend();
         graphics.pose().pushPose();
         graphics.pose().translate(centerX, centerY, 0);
         // It flattens until it is edge on, then opens out again pointing the other way.

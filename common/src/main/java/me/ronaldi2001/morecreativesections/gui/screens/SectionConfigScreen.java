@@ -1,7 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
 import net.minecraft.client.renderer.RenderType;
-import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.api.CreativeGroup;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
@@ -582,9 +581,7 @@ public class SectionConfigScreen extends Screen {
 
             // Greyed out when it will not be shown, either by itself or because its whole tab is off.
             if (!on || !tabStates.get(section.tab())) {
-                RenderSystem.enableBlend();
                 graphics.blitSprite(RenderType::guiTextured, SECTION_DISABLED, x, y, HEADER_WIDTH, height);
-                RenderSystem.disableBlend();
             }
             // The whole row is the button, so the header is outlined while it is pointed at.
             if (marked) {
@@ -603,7 +600,6 @@ public class SectionConfigScreen extends Screen {
     // A window's title, on a plate which resource packs can fill in where the panel is too dark for the text.
     static void drawTitle(GuiGraphics graphics, Font font, Component title, int x, int y) {
 
-        RenderSystem.enableBlend();
         graphics.blitSprite(RenderType::guiTextured, TITLE_PLATE, x - 4, y - 3, font.width(title) + 8, 14);
         graphics.drawString(font, title, x, y, LABEL_COLOR, false);
     }
@@ -628,7 +624,6 @@ public class SectionConfigScreen extends Screen {
 
     private static void drawButton(GuiGraphics graphics, ResourceLocation texture, AbstractButton button) {
 
-        RenderSystem.enableBlend();
         graphics.blitSprite(RenderType::guiTextured, texture, button.getX(), button.getY(), button.getWidth(), button.getHeight());
     }
 

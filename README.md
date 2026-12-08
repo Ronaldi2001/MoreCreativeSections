@@ -1,7 +1,7 @@
 # More Creative Sections
 
 **Stop scrolling through a wall of items.** More Creative Sections splits the creative inventory into titled sections, works with Fabric, Forge and NeoForge on
-Minecraft 1.21.4.
+Minecraft 1.21.5.
 
 ![Folding sections in the creative inventory](docs/assets/folding.gif)
 
@@ -100,7 +100,7 @@ dependencies {
 
 | Fill in | Where to find it |
 |---|---|
-| Modrinth `<version>` and `<mc_version>` | The mod version and Minecraft version of the file on Modrinth, for example `1.0.0` and `1.21.4` |
+| Modrinth `<version>` and `<mc_version>` | The mod version and Minecraft version of the file on Modrinth, for example `1.0.0` and `1.21.5` |
 | CurseForge `<file-id>` | The number at the end of the address of the file's page, for your loader and Minecraft version |
 
 ### Datagen example
