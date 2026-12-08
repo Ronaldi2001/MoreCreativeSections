@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
+import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
 import me.ronaldi2001.morecreativesections.config.AnimationMode;
@@ -187,7 +188,7 @@ class SectionOrderScreen extends Screen {
 
         RenderSystem.enableBlend();
         graphics.fill(0, 0, width, height, 0xA0000000);
-        graphics.blitSprite(SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
+        graphics.blitSprite(RenderType::guiTextured, SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
         SectionConfigScreen.drawTitle(graphics, font, title, left + PADDING + 1, top + 6);
         // Smaller, under the title.
         graphics.pose().pushPose();
@@ -196,7 +197,7 @@ class SectionOrderScreen extends Screen {
         graphics.drawString(font, Component.translatable("config.morecreativesections.sort.hint"), 0, 0,
                 SectionConfigScreen.LABEL_COLOR, false);
         graphics.pose().popPose();
-        graphics.blitSprite(SectionConfigScreen.CONTENT, left + PADDING - CONTENT_MARGIN, top + TITLE_HEIGHT,
+        graphics.blitSprite(RenderType::guiTextured, SectionConfigScreen.CONTENT, left + PADDING - CONTENT_MARGIN, top + TITLE_HEIGHT,
                 panelWidth - (PADDING - CONTENT_MARGIN) * 2, panelHeight - TITLE_HEIGHT - FOOTER_HEIGHT);
     }
 

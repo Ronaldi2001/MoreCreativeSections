@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.widgets;
 
+import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -71,7 +72,7 @@ public class FoldArrow {
         graphics.pose().translate(-middle.x(), -middle.y(), 0);
         // Only the part with the arrow in it, so the edges of the picture, which are scaled to between pixels, do not
         // pick up bits of the sprite next to it in the atlas.
-        graphics.blitSprite(sprite, SPRITE_SIZE, SPRITE_SIZE, middle.u(), middle.v(), middle.u(), middle.v(),
+        graphics.blitSprite(RenderType::guiTextured, sprite, SPRITE_SIZE, SPRITE_SIZE, middle.u(), middle.v(), middle.u(), middle.v(),
                 middle.width(), middle.height());
         graphics.pose().popPose();
     }

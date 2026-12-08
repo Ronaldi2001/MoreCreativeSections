@@ -1,5 +1,7 @@
 package me.ronaldi2001.morecreativesections.gui;
 
+import net.minecraft.util.ARGB;
+import net.minecraft.client.renderer.RenderType;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -100,7 +102,7 @@ public final class SectionTextures {
 
         final Animation animation = animation(texture, width, height);
         if (animation == null) {
-            graphics.blit(texture, x, y, 0, 0, width, height, width, height);
+            graphics.blit(RenderType::guiTextured, texture, x, y, 0, 0, width, height, width, height);
         } else {
             drawFrame(graphics, texture, animation, animation.stillIndex(), x, y, width, height);
         }
@@ -117,7 +119,7 @@ public final class SectionTextures {
 
         final Animation animation = animation(texture, width, height);
         if (animation == null) {
-            graphics.blit(texture, x, y, 0, 0, width, height, width, height);
+            graphics.blit(RenderType::guiTextured, texture, x, y, 0, 0, width, height, width, height);
             return;
         }
 
@@ -135,9 +137,8 @@ public final class SectionTextures {
             final Frame next = animation.frames().get((current + 1) % animation.frames().size());
             if (next.index() != frame.index()) {
                 RenderSystem.enableBlend();
-                graphics.setColor(1, 1, 1, into / (float) (frame.time() * TICK_MILLIS));
-                drawFrame(graphics, texture, animation, next.index(), x, y, width, height);
-                graphics.setColor(1, 1, 1, 1);
+                drawFrame(graphics, texture, animation, next.index(), x, y, width, height,
+                        ARGB.white(into / (float) (frame.time() * TICK_MILLIS)));
             }
         }
     }
@@ -145,12 +146,18 @@ public final class SectionTextures {
     private static void drawFrame(GuiGraphics graphics, ResourceLocation texture, Animation animation, int index, int x,
                                   int y, int width, int height) {
 
+        drawFrame(graphics, texture, animation, index, x, y, width, height, -1);
+    }
+
+    // The same, tinted by this color, whose top byte is how solid it is.
+    private static void drawFrame(GuiGraphics graphics, ResourceLocation texture, Animation animation, int index, int x,
+                                  int y, int width, int height, int color) {
+
         final int columns = animation.imageWidth() / animation.frameWidth();
         // Whole frames across and down, so the division is meant to round down.
         final int frameX = index % columns * animation.frameWidth();
         final int frameY = index / columns * animation.frameHeight();
-        graphics.blit(texture, x, y, width, height, frameX, frameY,
-                animation.frameWidth(), animation.frameHeight(), animation.imageWidth(), animation.imageHeight());
+        graphics.blit(RenderType::guiTextured, texture, x, y, frameX, frameY, width, height, animation.frameWidth(), animation.frameHeight(), animation.imageWidth(), animation.imageHeight(), color);
     }
 
     // Empty for a texture which is not animated, or whose animation makes no sense.

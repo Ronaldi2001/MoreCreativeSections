@@ -25,7 +25,7 @@ public class MoreCreativeSectionsClient implements ClientModInitializer {
                     dispatcher.register(ClientCommandManager.literal(Constants.MOD_ID).executes(context -> {
                         // The chat screen closes itself once the command has run, so the screen is opened after that.
                         final Minecraft minecraft = Minecraft.getInstance();
-                        minecraft.tell(() -> minecraft.setScreen(new SectionConfigScreen(null)));
+                        minecraft.schedule(() -> minecraft.setScreen(new SectionConfigScreen(null)));
                         return 1;
                     })));
         }

@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
+import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.config.SectionConfig;
 import me.ronaldi2001.morecreativesections.gui.Cursor;
@@ -214,7 +215,7 @@ class SectionRowsScreen extends Screen {
 
         RenderSystem.enableBlend();
         graphics.fill(0, 0, width, height, 0xA0000000);
-        graphics.blitSprite(SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
+        graphics.blitSprite(RenderType::guiTextured, SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
         SectionConfigScreen.drawTitle(graphics, font, title, left + PADDING + 1, top + 6);
 
         final int textColor = isEnabled() ? SectionConfigScreen.LABEL_COLOR : DISABLED_TEXT_COLOR;
@@ -224,17 +225,17 @@ class SectionRowsScreen extends Screen {
                 secondViewY - INSET - TITLE_LINE + 2, textColor, false);
 
         // The picture as it is, as much of it is tall enough, kept around the row which is copied, and that row marked.
-        graphics.blitSprite(SectionConfigScreen.CONTENT, viewX - INSET, firstViewY - INSET, VIEW_WIDTH + INSET * 2,
+        graphics.blitSprite(RenderType::guiTextured, SectionConfigScreen.CONTENT, viewX - INSET, firstViewY - INSET, VIEW_WIDTH + INSET * 2,
                 viewHeight + INSET * 2);
         final int start = Mth.clamp(copy + SectionRows.ROW_HEIGHT / 2 - viewHeight / 2, 0,
                 Math.max(0, SectionRows.PICTURE_HEIGHT - viewHeight));
-        graphics.blit(PICTURE, viewX, firstViewY, 0, start, VIEW_WIDTH, Math.min(viewHeight, SectionRows.PICTURE_HEIGHT));
+        graphics.blit(RenderType::guiTextured, PICTURE, viewX, firstViewY, 0, start, VIEW_WIDTH, Math.min(viewHeight, SectionRows.PICTURE_HEIGHT), 256, 256);
         graphics.fill(viewX, firstViewY + copy - start, viewX + VIEW_WIDTH, firstViewY + copy - start + SectionRows.ROW_HEIGHT,
                 COPIED_ROW_COLOR);
 
         // The top of the grid and its bottom stay as they are, with the row which is copied between them, so how well it
         // would fit there shows as the row is moved.
-        graphics.blitSprite(SectionConfigScreen.CONTENT, viewX - INSET, secondViewY - INSET, VIEW_WIDTH + INSET * 2,
+        graphics.blitSprite(RenderType::guiTextured, SectionConfigScreen.CONTENT, viewX - INSET, secondViewY - INSET, VIEW_WIDTH + INSET * 2,
                 viewHeight + INSET * 2);
         final int rowHeight = SectionRows.ROW_HEIGHT;
         drawPart(graphics, 0, GRID_TOP);
@@ -269,7 +270,7 @@ class SectionRowsScreen extends Screen {
         graphics.pose().pushPose();
         graphics.pose().translate(viewX, partTop, 0);
         graphics.pose().scale(zoom, zoom, 1.0F);
-        graphics.blit(PICTURE, 0, 0, 0, from, VIEW_WIDTH / zoom, SectionRows.ROW_HEIGHT);
+        graphics.blit(RenderType::guiTextured, PICTURE, 0, 0, 0, from, VIEW_WIDTH / zoom, SectionRows.ROW_HEIGHT, 256, 256);
         graphics.pose().popPose();
         graphics.disableScissor();
     }

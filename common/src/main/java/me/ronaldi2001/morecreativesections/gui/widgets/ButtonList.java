@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.widgets;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -149,17 +150,17 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
         final int end = Math.min(GROOVE_END, length / 2);
 
         // Both ends are copied as they are, and the middle is repeated to reach the length needed.
-        graphics.blit(GROOVE_TEXTURE, x, y, GROOVE_U, GROOVE_V, GROOVE_WIDTH, end);
+        graphics.blit(RenderType::guiTextured, GROOVE_TEXTURE, x, y, GROOVE_U, GROOVE_V, GROOVE_WIDTH, end, 256, 256);
         for (int done = end; done < length - end; ) {
             final int piece = Math.min(GROOVE_HEIGHT - GROOVE_END * 2, length - end - done);
-            graphics.blit(GROOVE_TEXTURE, x, y + done, GROOVE_U, GROOVE_V + GROOVE_END, GROOVE_WIDTH, piece);
+            graphics.blit(RenderType::guiTextured, GROOVE_TEXTURE, x, y + done, GROOVE_U, GROOVE_V + GROOVE_END, GROOVE_WIDTH, piece, 256, 256);
             done += piece;
         }
-        graphics.blit(GROOVE_TEXTURE, x, y + length - end, GROOVE_U, GROOVE_V + GROOVE_HEIGHT - end, GROOVE_WIDTH, end);
+        graphics.blit(RenderType::guiTextured, GROOVE_TEXTURE, x, y + length - end, GROOVE_U, GROOVE_V + GROOVE_HEIGHT - end, GROOVE_WIDTH, end, 256, 256);
 
         final boolean scrolls = getMaxScroll() > 0;
         final int offset = scrolls ? (int) (scrollerTravel() * getScrollAmount() / getMaxScroll()) : 0;
-        graphics.blitSprite(scrolls ? SCROLLER : SCROLLER_DISABLED, x + 1, y + 1 + offset, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+        graphics.blitSprite(RenderType::guiTextured, scrolls ? SCROLLER : SCROLLER_DISABLED, x + 1, y + 1 + offset, SCROLLER_WIDTH, SCROLLER_HEIGHT);
     }
 
     private int scrollerTravel() {

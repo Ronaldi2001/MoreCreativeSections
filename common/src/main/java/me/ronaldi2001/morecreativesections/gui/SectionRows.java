@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui;
 
+import net.minecraft.client.renderer.RenderType;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.config.SectionConfig;
 import me.ronaldi2001.morecreativesections.platform.Services;
@@ -65,14 +66,14 @@ public final class SectionRows {
                                       int extraRows, int copyRow) {
 
         if (extraRows <= 0) {
-            graphics.blit(texture, x, y, 0, 0, width, PICTURE_HEIGHT);
+            graphics.blit(RenderType::guiTextured, texture, x, y, 0, 0, width, PICTURE_HEIGHT, 256, 256);
             return;
         }
-        graphics.blit(texture, x, y, 0, 0, width, copyRow);
+        graphics.blit(RenderType::guiTextured, texture, x, y, 0, 0, width, copyRow, 256, 256);
         for (int row = 0; row < extraRows; row++) {
-            graphics.blit(texture, x, y + copyRow + row * ROW_HEIGHT, 0, copyRow, width, ROW_HEIGHT);
+            graphics.blit(RenderType::guiTextured, texture, x, y + copyRow + row * ROW_HEIGHT, 0, copyRow, width, ROW_HEIGHT, 256, 256);
         }
-        graphics.blit(texture, x, y + copyRow + extraRows * ROW_HEIGHT, 0, copyRow, width, PICTURE_HEIGHT - copyRow);
+        graphics.blit(RenderType::guiTextured, texture, x, y + copyRow + extraRows * ROW_HEIGHT, 0, copyRow, width, PICTURE_HEIGHT - copyRow, 256, 256);
     }
 
     // The rows of items shown at once.

@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
+import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.api.CreativeGroup;
@@ -318,14 +319,14 @@ public class SectionConfigScreen extends Screen {
 
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
 
-        graphics.blitSprite(PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
+        graphics.blitSprite(RenderType::guiTextured, PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
         drawTitle(graphics, font, title, left + PADDING + 1, top + 6);
 
         final int listBottom = top + panelHeight - FOOTER_HEIGHT;
-        graphics.blitSprite(TAB_LIST, left + PADDING, listTop, sidebarWidth, listBottom - listTop);
+        graphics.blitSprite(RenderType::guiTextured, TAB_LIST, left + PADDING, listTop, sidebarWidth, listBottom - listTop);
 
         if (sectionList != null) {
-            graphics.blitSprite(CONTENT, contentLeft - CONTENT_MARGIN, sectionList.getY(),
+            graphics.blitSprite(RenderType::guiTextured, CONTENT, contentLeft - CONTENT_MARGIN, sectionList.getY(),
                     sectionList.getWidth() + CONTENT_MARGIN * 2, listBottom - sectionList.getY());
         }
     }
@@ -461,7 +462,7 @@ public class SectionConfigScreen extends Screen {
 
             super(0, 0, width, ROW_HEIGHT + 1, tabName(tab));
             this.tab = tab;
-            final CreativeModeTab found = BuiltInRegistries.CREATIVE_MODE_TAB.get(tab);
+            final CreativeModeTab found = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(tab);
             this.icon = found != null ? found.getIconItem() : ItemStack.EMPTY;
         }
 
@@ -582,7 +583,7 @@ public class SectionConfigScreen extends Screen {
             // Greyed out when it will not be shown, either by itself or because its whole tab is off.
             if (!on || !tabStates.get(section.tab())) {
                 RenderSystem.enableBlend();
-                graphics.blitSprite(SECTION_DISABLED, x, y, HEADER_WIDTH, height);
+                graphics.blitSprite(RenderType::guiTextured, SECTION_DISABLED, x, y, HEADER_WIDTH, height);
                 RenderSystem.disableBlend();
             }
             // The whole row is the button, so the header is outlined while it is pointed at.
@@ -603,7 +604,7 @@ public class SectionConfigScreen extends Screen {
     static void drawTitle(GuiGraphics graphics, Font font, Component title, int x, int y) {
 
         RenderSystem.enableBlend();
-        graphics.blitSprite(TITLE_PLATE, x - 4, y - 3, font.width(title) + 8, 14);
+        graphics.blitSprite(RenderType::guiTextured, TITLE_PLATE, x - 4, y - 3, font.width(title) + 8, 14);
         graphics.drawString(font, title, x, y, LABEL_COLOR, false);
     }
 
@@ -628,12 +629,12 @@ public class SectionConfigScreen extends Screen {
     private static void drawButton(GuiGraphics graphics, ResourceLocation texture, AbstractButton button) {
 
         RenderSystem.enableBlend();
-        graphics.blitSprite(texture, button.getX(), button.getY(), button.getWidth(), button.getHeight());
+        graphics.blitSprite(RenderType::guiTextured, texture, button.getX(), button.getY(), button.getWidth(), button.getHeight());
     }
 
     private static Component tabName(ResourceLocation id) {
 
-        final CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.get(id);
+        final CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(id);
         return tab != null ? tab.getDisplayName() : Component.literal(id.toString());
     }
 }

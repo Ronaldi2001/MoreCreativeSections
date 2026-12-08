@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui;
 
+import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
@@ -275,7 +276,7 @@ public class SectionLayout {
                     final int buttonX = x + ROW_WIDTH - BUTTON_WIDTH - BUTTON_INSET;
                     final int buttonY = y + (ROW_HEIGHT - BUTTON_HEIGHT) / 2;
                     RenderSystem.enableBlend();
-                    graphics.blitSprite(pointed ? BUTTON_HIGHLIGHTED : BUTTON, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
+                    graphics.blitSprite(RenderType::guiTextured, pointed ? BUTTON_HIGHLIGHTED : BUTTON, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
                     ARROWS.computeIfAbsent(header.id(), unused -> new FoldArrow()).draw(graphics,
                             buttonX + BUTTON_WIDTH / 2.0F, buttonY + BUTTON_HEIGHT / 2.0F, !header.isCollapsed(), pointed,
                             ARROW_SCALE);

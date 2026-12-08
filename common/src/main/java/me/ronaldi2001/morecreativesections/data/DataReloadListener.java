@@ -1,7 +1,7 @@
 package me.ronaldi2001.morecreativesections.data;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.mojang.serialization.JsonOps;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.api.CreativeGroup;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
@@ -9,6 +9,7 @@ import me.ronaldi2001.morecreativesections.api.CreativeSections;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.NotNull;
 
@@ -21,13 +22,13 @@ import java.util.Optional;
 
 // Reads the section and group files each time resources are loaded. Where packs hold the same file the top one wins, as with any
 // resource. Each loader registers this, and says what is to be done once the files are read.
-public class DataReloadListener extends SimpleJsonResourceReloadListener {
+public class DataReloadListener extends SimpleJsonResourceReloadListener<JsonElement> {
 
     private final Runnable afterLoad;
 
     public DataReloadListener(Runnable afterLoad) {
 
-        super(new Gson(), SectionJson.DIRECTORY);
+        super(ExtraCodecs.JSON, SectionJson.DIRECTORY);
         this.afterLoad = afterLoad;
     }
 
@@ -61,7 +62,7 @@ public class DataReloadListener extends SimpleJsonResourceReloadListener {
     private static List<CreativeGroup> readGroups(ResourceManager resources) {
 
         final Map<ResourceLocation, JsonElement> files = new HashMap<>();
-        scanDirectory(resources, GroupJson.DIRECTORY, new Gson(), files);
+        scanDirectory(resources, GroupJson.DIRECTORY, JsonOps.INSTANCE, ExtraCodecs.JSON, files);
         // As with sections, groups made in code are the bottom layer, and a file with the same id replaces or removes one.
         final Map<ResourceLocation, CreativeGroup> byId = CreativeSections.collectGroups();
         files.forEach((id, json) -> {

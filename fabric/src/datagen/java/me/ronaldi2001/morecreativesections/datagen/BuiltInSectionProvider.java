@@ -79,10 +79,10 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.ACACIA_LOG, Items.ACACIA_WOOD, Items.STRIPPED_ACACIA_LOG, Items.STRIPPED_ACACIA_WOOD,
                         Items.ACACIA_PLANKS, Items.ACACIA_STAIRS, Items.ACACIA_SLAB, Items.ACACIA_FENCE,
                         Items.ACACIA_FENCE_GATE, Items.ACACIA_DOOR, Items.ACACIA_TRAPDOOR, Items.ACACIA_PRESSURE_PLATE,
-                        Items.ACACIA_BUTTON, Items.DARK_OAK_LOG, Items.DARK_OAK_WOOD, Items.STRIPPED_DARK_OAK_LOG,
-                        Items.STRIPPED_DARK_OAK_WOOD, Items.DARK_OAK_PLANKS, Items.DARK_OAK_STAIRS, Items.DARK_OAK_SLAB,
-                        Items.DARK_OAK_FENCE, Items.DARK_OAK_FENCE_GATE, Items.DARK_OAK_DOOR, Items.DARK_OAK_TRAPDOOR,
-                        Items.DARK_OAK_PRESSURE_PLATE, Items.DARK_OAK_BUTTON, Items.MANGROVE_LOG, Items.MANGROVE_WOOD,
+                        Items.ACACIA_BUTTON, Items.DARK_OAK_LOG, Items.PALE_OAK_LOG, Items.DARK_OAK_WOOD, Items.PALE_OAK_WOOD, Items.STRIPPED_DARK_OAK_LOG, Items.STRIPPED_PALE_OAK_LOG,
+                        Items.STRIPPED_DARK_OAK_WOOD, Items.STRIPPED_PALE_OAK_WOOD, Items.DARK_OAK_PLANKS, Items.PALE_OAK_PLANKS, Items.DARK_OAK_STAIRS, Items.PALE_OAK_STAIRS, Items.DARK_OAK_SLAB, Items.PALE_OAK_SLAB,
+                        Items.DARK_OAK_FENCE, Items.PALE_OAK_FENCE, Items.DARK_OAK_FENCE_GATE, Items.PALE_OAK_FENCE_GATE, Items.DARK_OAK_DOOR, Items.PALE_OAK_DOOR, Items.DARK_OAK_TRAPDOOR, Items.PALE_OAK_TRAPDOOR,
+                        Items.DARK_OAK_PRESSURE_PLATE, Items.PALE_OAK_PRESSURE_PLATE, Items.DARK_OAK_BUTTON, Items.PALE_OAK_BUTTON, Items.MANGROVE_LOG, Items.MANGROVE_WOOD,
                         Items.STRIPPED_MANGROVE_LOG, Items.STRIPPED_MANGROVE_WOOD, Items.MANGROVE_PLANKS, Items.MANGROVE_STAIRS,
                         Items.MANGROVE_SLAB, Items.MANGROVE_FENCE, Items.MANGROVE_FENCE_GATE, Items.MANGROVE_DOOR,
                         Items.MANGROVE_TRAPDOOR, Items.MANGROVE_PRESSURE_PLATE, Items.MANGROVE_BUTTON, Items.CHERRY_LOG,
@@ -262,7 +262,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.MUD, Items.CLAY, Items.GRAVEL, Items.SAND,
                         Items.SANDSTONE, Items.RED_SAND, Items.RED_SANDSTONE, Items.ICE,
                         Items.PACKED_ICE, Items.BLUE_ICE, Items.SNOW_BLOCK, Items.SNOW,
-                        Items.MOSS_BLOCK, Items.MOSS_CARPET, Items.STONE, Items.DEEPSLATE,
+                        Items.MOSS_BLOCK, Items.PALE_MOSS_BLOCK, Items.MOSS_CARPET, Items.PALE_MOSS_CARPET, Items.STONE, Items.DEEPSLATE,
                         Items.GRANITE, Items.DIORITE, Items.ANDESITE, Items.CALCITE,
                         Items.TUFF, Items.DRIPSTONE_BLOCK, Items.POINTED_DRIPSTONE, Items.PRISMARINE,
                         Items.MAGMA_BLOCK, Items.OBSIDIAN, Items.CRYING_OBSIDIAN, Items.NETHERRACK,
@@ -286,14 +286,14 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(NATURAL_BLOCKS, "trees", "trees", 0xF2C47E,
                 List.of(
                         Items.OAK_LOG, Items.SPRUCE_LOG, Items.BIRCH_LOG, Items.JUNGLE_LOG,
-                        Items.ACACIA_LOG, Items.DARK_OAK_LOG, Items.MANGROVE_LOG, Items.MANGROVE_ROOTS,
+                        Items.ACACIA_LOG, Items.DARK_OAK_LOG, Items.PALE_OAK_LOG, Items.MANGROVE_LOG, Items.MANGROVE_ROOTS,
                         Items.MUDDY_MANGROVE_ROOTS, Items.CHERRY_LOG, Items.MUSHROOM_STEM, Items.CRIMSON_STEM,
                         Items.WARPED_STEM, Items.OAK_LEAVES, Items.SPRUCE_LEAVES, Items.BIRCH_LEAVES,
-                        Items.JUNGLE_LEAVES, Items.ACACIA_LEAVES, Items.DARK_OAK_LEAVES, Items.MANGROVE_LEAVES,
+                        Items.JUNGLE_LEAVES, Items.ACACIA_LEAVES, Items.DARK_OAK_LEAVES, Items.PALE_OAK_LEAVES, Items.MANGROVE_LEAVES,
                         Items.CHERRY_LEAVES, Items.AZALEA_LEAVES, Items.FLOWERING_AZALEA_LEAVES, Items.BROWN_MUSHROOM_BLOCK,
                         Items.RED_MUSHROOM_BLOCK, Items.NETHER_WART_BLOCK, Items.WARPED_WART_BLOCK, Items.SHROOMLIGHT,
                         Items.OAK_SAPLING, Items.SPRUCE_SAPLING, Items.BIRCH_SAPLING, Items.JUNGLE_SAPLING,
-                        Items.ACACIA_SAPLING, Items.DARK_OAK_SAPLING, Items.MANGROVE_PROPAGULE, Items.CHERRY_SAPLING,
+                        Items.ACACIA_SAPLING, Items.DARK_OAK_SAPLING, Items.PALE_OAK_SAPLING, Items.MANGROVE_PROPAGULE, Items.CHERRY_SAPLING,
                         Items.AZALEA, Items.FLOWERING_AZALEA
                 ));
 
@@ -310,7 +310,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.TALL_GRASS, Items.LARGE_FERN, Items.SUNFLOWER, Items.LILAC,
                         Items.ROSE_BUSH, Items.PEONY, Items.PITCHER_PLANT, Items.BIG_DRIPLEAF,
                         Items.SMALL_DRIPLEAF, Items.CHORUS_PLANT, Items.CHORUS_FLOWER, Items.GLOW_LICHEN,
-                        Items.HANGING_ROOTS
+                        Items.HANGING_ROOTS, Items.PALE_HANGING_MOSS, Items.CREAKING_HEART
                 ));
 
         section(NATURAL_BLOCKS, "crops", "crops", 0xFFDD70,
@@ -373,7 +373,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                 List.of(
                         Items.OAK_SIGN, Items.OAK_HANGING_SIGN, Items.SPRUCE_SIGN, Items.SPRUCE_HANGING_SIGN,
                         Items.BIRCH_SIGN, Items.BIRCH_HANGING_SIGN, Items.JUNGLE_SIGN, Items.JUNGLE_HANGING_SIGN,
-                        Items.ACACIA_SIGN, Items.ACACIA_HANGING_SIGN, Items.DARK_OAK_SIGN, Items.DARK_OAK_HANGING_SIGN,
+                        Items.ACACIA_SIGN, Items.ACACIA_HANGING_SIGN, Items.DARK_OAK_SIGN, Items.PALE_OAK_SIGN, Items.DARK_OAK_HANGING_SIGN, Items.PALE_OAK_HANGING_SIGN,
                         Items.MANGROVE_SIGN, Items.MANGROVE_HANGING_SIGN, Items.CHERRY_SIGN, Items.CHERRY_HANGING_SIGN,
                         Items.BAMBOO_SIGN, Items.BAMBOO_HANGING_SIGN, Items.CRIMSON_SIGN, Items.CRIMSON_HANGING_SIGN,
                         Items.WARPED_SIGN, Items.WARPED_HANGING_SIGN
@@ -482,7 +482,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                 List.of(
                         Items.FISHING_ROD, Items.FLINT_AND_STEEL, Items.FIRE_CHARGE, Items.BONE_MEAL,
                         Items.SHEARS, Items.BRUSH, Items.NAME_TAG, Items.LEAD,
-                        Items.BUNDLE, Items.COMPASS, Items.RECOVERY_COMPASS, Items.CLOCK,
+                        Items.BUNDLE, Items.WHITE_BUNDLE, Items.LIGHT_GRAY_BUNDLE, Items.GRAY_BUNDLE, Items.BLACK_BUNDLE, Items.BROWN_BUNDLE, Items.RED_BUNDLE, Items.ORANGE_BUNDLE, Items.YELLOW_BUNDLE, Items.LIME_BUNDLE, Items.GREEN_BUNDLE, Items.CYAN_BUNDLE, Items.LIGHT_BLUE_BUNDLE, Items.BLUE_BUNDLE, Items.PURPLE_BUNDLE, Items.MAGENTA_BUNDLE, Items.PINK_BUNDLE, Items.COMPASS, Items.RECOVERY_COMPASS, Items.CLOCK,
                         Items.SPYGLASS, Items.MAP, Items.WRITABLE_BOOK, Items.WIND_CHARGE,
                         Items.ENDER_PEARL, Items.ENDER_EYE, Items.ELYTRA, Items.FIREWORK_ROCKET
                 ));
@@ -492,7 +492,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
                         Items.SADDLE, Items.CARROT_ON_A_STICK, Items.WARPED_FUNGUS_ON_A_STICK, Items.OAK_BOAT,
                         Items.OAK_CHEST_BOAT, Items.SPRUCE_BOAT, Items.SPRUCE_CHEST_BOAT, Items.BIRCH_BOAT,
                         Items.BIRCH_CHEST_BOAT, Items.JUNGLE_BOAT, Items.JUNGLE_CHEST_BOAT, Items.ACACIA_BOAT,
-                        Items.ACACIA_CHEST_BOAT, Items.DARK_OAK_BOAT, Items.DARK_OAK_CHEST_BOAT, Items.MANGROVE_BOAT,
+                        Items.ACACIA_CHEST_BOAT, Items.DARK_OAK_BOAT, Items.PALE_OAK_BOAT, Items.DARK_OAK_CHEST_BOAT, Items.PALE_OAK_CHEST_BOAT, Items.MANGROVE_BOAT,
                         Items.MANGROVE_CHEST_BOAT, Items.CHERRY_BOAT, Items.CHERRY_CHEST_BOAT, Items.BAMBOO_RAFT,
                         Items.BAMBOO_CHEST_RAFT, Items.RAIL, Items.POWERED_RAIL, Items.DETECTOR_RAIL,
                         Items.ACTIVATOR_RAIL, Items.MINECART, Items.HOPPER_MINECART, Items.CHEST_MINECART,
@@ -641,7 +641,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
         section(INGREDIENTS, "banner_patterns", "banner_patterns", 0xFFC8C0,
                 List.of(
                         Items.FLOWER_BANNER_PATTERN, Items.CREEPER_BANNER_PATTERN, Items.SKULL_BANNER_PATTERN, Items.MOJANG_BANNER_PATTERN,
-                        Items.GLOBE_BANNER_PATTERN, Items.PIGLIN_BANNER_PATTERN, Items.FLOW_BANNER_PATTERN, Items.GUSTER_BANNER_PATTERN
+                        Items.GLOBE_BANNER_PATTERN, Items.PIGLIN_BANNER_PATTERN, Items.FLOW_BANNER_PATTERN, Items.GUSTER_BANNER_PATTERN, Items.FIELD_MASONED_BANNER_PATTERN, Items.BORDURE_INDENTED_BANNER_PATTERN
                 ));
 
         section(INGREDIENTS, "pottery_sherds", "pottery_sherds", 0xFFC4A0,
@@ -715,7 +715,7 @@ class BuiltInSectionProvider extends CreativeSectionProvider {
 
         section(SPAWN_EGGS, "monsters", "monsters", 0xFFB0B0,
                 List.of(
-                        Items.BREEZE_SPAWN_EGG, Items.CAVE_SPIDER_SPAWN_EGG, Items.CREEPER_SPAWN_EGG, Items.ENDERMAN_SPAWN_EGG,
+                        Items.BREEZE_SPAWN_EGG, Items.CREAKING_SPAWN_EGG, Items.CAVE_SPIDER_SPAWN_EGG, Items.CREEPER_SPAWN_EGG, Items.ENDERMAN_SPAWN_EGG,
                         Items.ENDERMITE_SPAWN_EGG, Items.SHULKER_SPAWN_EGG, Items.SILVERFISH_SPAWN_EGG, Items.SLIME_SPAWN_EGG,
                         Items.SPIDER_SPAWN_EGG, Items.WARDEN_SPAWN_EGG, Items.WITCH_SPAWN_EGG
                 ));

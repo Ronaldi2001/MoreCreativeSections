@@ -45,7 +45,9 @@
     "minecraft:chorus_plant",
     "minecraft:chorus_flower",
     "minecraft:glow_lichen",
-    "minecraft:hanging_roots"
+    "minecraft:hanging_roots",
+    "minecraft:pale_hanging_moss",
+    "minecraft:creaking_heart"
   ],
   "order": 1500,
   "slot_texture": "morecreativesections:textures/gui/creative_slots/plants.png",

@@ -1,5 +1,7 @@
 package me.ronaldi2001.morecreativesections.mixin;
 
+import java.util.function.Function;
+import net.minecraft.client.renderer.RenderType;
 import me.ronaldi2001.morecreativesections.config.SectionConfig;
 import me.ronaldi2001.morecreativesections.gui.Cursor;
 import me.ronaldi2001.morecreativesections.gui.SectionLayout;
@@ -11,7 +13,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
@@ -34,7 +36,7 @@ import java.util.Collection;
 import java.util.OptionalDouble;
 
 @Mixin(CreativeModeInventoryScreen.class)
-public abstract class MixinCreativeModeInventoryScreen extends EffectRenderingInventoryScreen<CreativeModeInventoryScreen.ItemPickerMenu> {
+public abstract class MixinCreativeModeInventoryScreen extends AbstractContainerScreen<CreativeModeInventoryScreen.ItemPickerMenu> {
 
     @Shadow
     private static CreativeModeTab selectedTab;
@@ -127,12 +129,13 @@ public abstract class MixinCreativeModeInventoryScreen extends EffectRenderingIn
     }
 
     // The background is one picture of vanilla's size, so the rows added are copies of one row of it, which can be chosen.
-    @Redirect(method = "renderBg", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIIIII)V"))
-    private void morecreativesections$background(GuiGraphics graphics, ResourceLocation texture, int x, int y, int u, int v,
-                                                 int width, int height) {
+    @Redirect(method = "renderBg", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Ljava/util/function/Function;Lnet/minecraft/resources/ResourceLocation;IIFFIIII)V"))
+    private void morecreativesections$background(GuiGraphics graphics, Function<ResourceLocation, RenderType> type,
+                                                 ResourceLocation texture, int x, int y, float u, float v, int width,
+                                                 int height, int textureWidth, int textureHeight) {
 
         if (SectionRows.extra() == 0 || selectedTab.getType() == CreativeModeTab.Type.INVENTORY) {
-            graphics.blit(texture, x, y, u, v, width, height);
+            graphics.blit(type, texture, x, y, u, v, width, height, textureWidth, textureHeight);
             return;
         }
         SectionRows.drawBackground(graphics, texture, x, y, width, SectionRows.extra(), SectionRows.copy());

@@ -2,6 +2,7 @@
   "header": "morecreativesections:textures/gui/creative_sections/monsters.png",
   "items": [
     "minecraft:breeze_spawn_egg",
+    "minecraft:creaking_spawn_egg",
     "minecraft:cave_spider_spawn_egg",
     "minecraft:creeper_spawn_egg",
     "minecraft:enderman_spawn_egg",
