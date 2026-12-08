@@ -106,6 +106,20 @@ processResources {
     inputs.properties(expandProps)
 }
 
+// The test mod's metadata takes its values from gradle.properties, as the real mod's does, so a new version is one edit
+tasks.matching { it.name == 'processTestmodResources' }.configureEach {
+    var testmodProps = [
+            'version'                      : version,
+            'license'                      : license,
+            'forge_loader_version_range'   : forge_loader_version_range,
+            'neoforge_loader_version_range': neoforge_loader_version_range
+    ]
+    inputs.properties(testmodProps)
+    filesMatching(['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml']) {
+        expand testmodProps
+    }
+}
+
 publishing {
     publications {
         register('mavenJava', MavenPublication) {

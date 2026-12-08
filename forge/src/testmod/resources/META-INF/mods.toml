@@ -1,8 +1,8 @@
 modLoader="javafml"
-loaderVersion="[52,)"
-license="MIT"
+loaderVersion="${forge_loader_version_range}"
+license="${license}"
 
 [[mods]]
 modId="example_mod"
-version="1.0.0"
+version="${version}"
 displayName="Example Mod (More Creative Sections testing)"
