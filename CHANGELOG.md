@@ -1,6 +1,6 @@
 ## 1.0.0
 
-First release, for Minecraft 1.20.2 on Fabric, Forge and NeoForge.
+First release, for Minecraft 1.20 & 1.20.1 on Fabric and Forge.
 
 - Titled section headers in the vanilla creative tabs, many of them animated.
 - Press a header to fold its section away, or double click one to fold them all.

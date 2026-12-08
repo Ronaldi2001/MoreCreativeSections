@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
+import me.ronaldi2001.morecreativesections.gui.Sprites;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.api.CreativeGroup;
@@ -314,18 +315,18 @@ public class SectionConfigScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(@NotNull GuiGraphics graphics) {
 
-        super.renderBackground(graphics, mouseX, mouseY, partialTick);
+        super.renderBackground(graphics);
 
-        graphics.blitSprite(PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
+        Sprites.draw(graphics, PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
         drawTitle(graphics, font, title, left + PADDING + 1, top + 6);
 
         final int listBottom = top + panelHeight - FOOTER_HEIGHT;
-        graphics.blitSprite(TAB_LIST, left + PADDING, listTop, sidebarWidth, listBottom - listTop);
+        Sprites.draw(graphics, TAB_LIST, left + PADDING, listTop, sidebarWidth, listBottom - listTop);
 
         if (sectionList != null) {
-            graphics.blitSprite(CONTENT, contentLeft - CONTENT_MARGIN, sectionList.getY(),
+            Sprites.draw(graphics, CONTENT, contentLeft - CONTENT_MARGIN, sectionList.getY(),
                     sectionList.getWidth() + CONTENT_MARGIN * 2, listBottom - sectionList.getY());
         }
     }
@@ -333,6 +334,7 @@ public class SectionConfigScreen extends Screen {
     @Override
     public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
+        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         // Also drawn behind the popup, which then looks after the cursor itself.
         if (Minecraft.getInstance().screen == this) {
@@ -431,7 +433,7 @@ public class SectionConfigScreen extends Screen {
         }
 
         @Override
-        protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
             drawButton(graphics, isMarked(this, mouseX, mouseY) ? BUTTON_HIGHLIGHTED : BUTTON, this);
 
@@ -477,7 +479,7 @@ public class SectionConfigScreen extends Screen {
         }
 
         @Override
-        protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
             // The selected tab uses the greyed button, so it looks held down.
             final ResourceLocation texture = tab.equals(selected) ? BUTTON_PRESSED
@@ -530,7 +532,7 @@ public class SectionConfigScreen extends Screen {
         }
 
         @Override
-        protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
             drawButton(graphics, isMarked(this, mouseX, mouseY) ? BUTTON_HIGHLIGHTED : BUTTON, this);
             toggle.draw(graphics, getX() + (width - ToggleSwitch.WIDTH) / 2, getY() + (height - ToggleSwitch.HEIGHT) / 2,
@@ -570,7 +572,7 @@ public class SectionConfigScreen extends Screen {
         }
 
         @Override
-        protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
             final int x = getX();
             final int y = getY();
@@ -582,7 +584,7 @@ public class SectionConfigScreen extends Screen {
             // Greyed out when it will not be shown, either by itself or because its whole tab is off.
             if (!on || !tabStates.get(section.tab())) {
                 RenderSystem.enableBlend();
-                graphics.blitSprite(SECTION_DISABLED, x, y, HEADER_WIDTH, height);
+                Sprites.draw(graphics, SECTION_DISABLED, x, y, HEADER_WIDTH, height);
                 RenderSystem.disableBlend();
             }
             // The whole row is the button, so the header is outlined while it is pointed at.
@@ -603,7 +605,7 @@ public class SectionConfigScreen extends Screen {
     static void drawTitle(GuiGraphics graphics, Font font, Component title, int x, int y) {
 
         RenderSystem.enableBlend();
-        graphics.blitSprite(TITLE_PLATE, x - 4, y - 3, font.width(title) + 8, 14);
+        Sprites.draw(graphics, TITLE_PLATE, x - 4, y - 3, font.width(title) + 8, 14);
         graphics.drawString(font, title, x, y, LABEL_COLOR, false);
     }
 
@@ -628,7 +630,7 @@ public class SectionConfigScreen extends Screen {
     private static void drawButton(GuiGraphics graphics, ResourceLocation texture, AbstractButton button) {
 
         RenderSystem.enableBlend();
-        graphics.blitSprite(texture, button.getX(), button.getY(), button.getWidth(), button.getHeight());
+        Sprites.draw(graphics, texture, button.getX(), button.getY(), button.getWidth(), button.getHeight());
     }
 
     private static Component tabName(ResourceLocation id) {

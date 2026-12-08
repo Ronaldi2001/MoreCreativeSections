@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
+import me.ronaldi2001.morecreativesections.gui.Sprites;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.api.CreativeSection;
 import me.ronaldi2001.morecreativesections.config.AnimationMode;
@@ -126,6 +127,7 @@ class SectionOrderScreen extends Screen {
         // Raised above the item icons of the screen behind, while staying below the height tooltips are drawn at.
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 250);
+        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.pose().popPose();
 
@@ -183,11 +185,11 @@ class SectionOrderScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(GuiGraphics graphics) {
 
         RenderSystem.enableBlend();
         graphics.fill(0, 0, width, height, 0xA0000000);
-        graphics.blitSprite(SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
+        Sprites.draw(graphics, SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
         SectionConfigScreen.drawTitle(graphics, font, title, left + PADDING + 1, top + 6);
         // Smaller, under the title.
         graphics.pose().pushPose();
@@ -196,7 +198,7 @@ class SectionOrderScreen extends Screen {
         graphics.drawString(font, Component.translatable("config.morecreativesections.sort.hint"), 0, 0,
                 SectionConfigScreen.LABEL_COLOR, false);
         graphics.pose().popPose();
-        graphics.blitSprite(SectionConfigScreen.CONTENT, left + PADDING - CONTENT_MARGIN, top + TITLE_HEIGHT,
+        Sprites.draw(graphics, SectionConfigScreen.CONTENT, left + PADDING - CONTENT_MARGIN, top + TITLE_HEIGHT,
                 panelWidth - (PADDING - CONTENT_MARGIN) * 2, panelHeight - TITLE_HEIGHT - FOOTER_HEIGHT);
     }
 
@@ -385,7 +387,7 @@ class SectionOrderScreen extends Screen {
         }
 
         @Override
-        protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 
             // While a header is dragged it alone is marked, wherever the mouse is. A click leaves nothing marked.
             final boolean dragging = orderList.isDraggingHeader();

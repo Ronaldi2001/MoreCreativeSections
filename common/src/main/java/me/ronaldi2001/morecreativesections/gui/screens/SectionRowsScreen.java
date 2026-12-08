@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.screens;
 
+import me.ronaldi2001.morecreativesections.gui.Sprites;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.config.SectionConfig;
 import me.ronaldi2001.morecreativesections.gui.Cursor;
@@ -203,6 +204,7 @@ class SectionRowsScreen extends Screen {
         // Raised above the item icons of the screen behind, while staying below the height tooltips are drawn at.
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 250);
+        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.pose().popPose();
 
@@ -210,11 +212,11 @@ class SectionRowsScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(@NotNull GuiGraphics graphics) {
 
         RenderSystem.enableBlend();
         graphics.fill(0, 0, width, height, 0xA0000000);
-        graphics.blitSprite(SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
+        Sprites.draw(graphics, SectionConfigScreen.PANEL, left - 1, top - 1, panelWidth + 2, panelHeight + 2);
         SectionConfigScreen.drawTitle(graphics, font, title, left + PADDING + 1, top + 6);
 
         final int textColor = isEnabled() ? SectionConfigScreen.LABEL_COLOR : DISABLED_TEXT_COLOR;
@@ -224,7 +226,7 @@ class SectionRowsScreen extends Screen {
                 secondViewY - INSET - TITLE_LINE + 2, textColor, false);
 
         // The picture as it is, as much of it is tall enough, kept around the row which is copied, and that row marked.
-        graphics.blitSprite(SectionConfigScreen.CONTENT, viewX - INSET, firstViewY - INSET, VIEW_WIDTH + INSET * 2,
+        Sprites.draw(graphics, SectionConfigScreen.CONTENT, viewX - INSET, firstViewY - INSET, VIEW_WIDTH + INSET * 2,
                 viewHeight + INSET * 2);
         final int start = Mth.clamp(copy + SectionRows.ROW_HEIGHT / 2 - viewHeight / 2, 0,
                 Math.max(0, SectionRows.PICTURE_HEIGHT - viewHeight));
@@ -234,7 +236,7 @@ class SectionRowsScreen extends Screen {
 
         // The top of the grid and its bottom stay as they are, with the row which is copied between them, so how well it
         // would fit there shows as the row is moved.
-        graphics.blitSprite(SectionConfigScreen.CONTENT, viewX - INSET, secondViewY - INSET, VIEW_WIDTH + INSET * 2,
+        Sprites.draw(graphics, SectionConfigScreen.CONTENT, viewX - INSET, secondViewY - INSET, VIEW_WIDTH + INSET * 2,
                 viewHeight + INSET * 2);
         final int rowHeight = SectionRows.ROW_HEIGHT;
         drawPart(graphics, 0, GRID_TOP);

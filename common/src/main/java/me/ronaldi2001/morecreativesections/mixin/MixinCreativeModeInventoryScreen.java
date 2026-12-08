@@ -127,7 +127,8 @@ public abstract class MixinCreativeModeInventoryScreen extends EffectRenderingIn
     }
 
     // The background is one picture of vanilla's size, so the rows added are copies of one row of it, which can be chosen.
-    @Redirect(method = "renderBg", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIIIII)V"))
+    // Only the first picture drawn is the background. The scroller is drawn the same way after it.
+    @Redirect(method = "renderBg", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIIIII)V", ordinal = 0))
     private void morecreativesections$background(GuiGraphics graphics, ResourceLocation texture, int x, int y, int u, int v,
                                                  int width, int height) {
 

@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.widgets;
 
+import me.ronaldi2001.morecreativesections.gui.Sprites;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -44,6 +45,8 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
         this.scrollbar = scrollbar;
         setLeftPos(x);
         setRenderBackground(false);
+        // Otherwise it covers what is above and below it with dirt.
+        setRenderTopAndBottom(false);
     }
 
     // Where the list is. The vanilla list keeps these to itself.
@@ -179,7 +182,7 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
 
         final boolean scrolls = getMaxScroll() > 0;
         final int offset = scrolls ? (int) (scrollerTravel() * getScrollAmount() / getMaxScroll()) : 0;
-        graphics.blitSprite(scrolls ? SCROLLER : SCROLLER_DISABLED, x + 1, y + 1 + offset, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+        Sprites.draw(graphics, scrolls ? SCROLLER : SCROLLER_DISABLED, x + 1, y + 1 + offset, SCROLLER_WIDTH, SCROLLER_HEIGHT);
     }
 
     private int scrollerTravel() {
@@ -231,7 +234,8 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
     protected int getScrollbarPosition() {
 
         // The list's own scrollbar cannot be switched off, so it is put out of sight. Ours is drawn in renderDecorations.
-        return -10000;
+        // It has to be to the right, as vanilla only finds the row under the mouse when the mouse is left of it.
+        return 100000;
     }
 
     // Where a list's scrollbar goes: how far right of the rows, how far below the list's top, and how tall.

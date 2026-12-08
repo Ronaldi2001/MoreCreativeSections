@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections.gui.widgets;
 
+import me.ronaldi2001.morecreativesections.gui.Sprites;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.Constants;
 import net.minecraft.Util;
@@ -46,18 +47,18 @@ public class ToggleSwitch {
 
         final float position = position(now);
         RenderSystem.enableBlend();
-        graphics.blitSprite(OFF, x, y, WIDTH, HEIGHT);
+        Sprites.draw(graphics, OFF, x, y, WIDTH, HEIGHT);
         if (position > 0) {
             // The colors fade over as the knob moves.
             graphics.setColor(1, 1, 1, position);
-            graphics.blitSprite(ON, x, y, WIDTH, HEIGHT);
+            Sprites.draw(graphics, ON, x, y, WIDTH, HEIGHT);
             graphics.setColor(1, 1, 1, 1);
         }
         RenderSystem.enableBlend();
         graphics.pose().pushPose();
         // Moved this way so it can rest between pixels of the interface while sliding.
         graphics.pose().translate(x + position * (WIDTH - KNOB_WIDTH), y, 0);
-        graphics.blitSprite(KNOB, 0, 0, KNOB_WIDTH, HEIGHT);
+        Sprites.draw(graphics, KNOB, 0, 0, KNOB_WIDTH, HEIGHT);
         graphics.pose().popPose();
     }
 

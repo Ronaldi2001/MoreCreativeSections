@@ -1,6 +1,8 @@
 plugins {
-    // Required for NeoGradle
-    id "org.jetbrains.gradle.plugin.idea-ext" version "1.1.7"
+    id 'fabric-loom' version '1.2-SNAPSHOT' apply(false)
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)' apply(false)
+    id 'org.spongepowered.gradle.vanilla' version '0.2.1-SNAPSHOT' apply(false)
+    id 'org.spongepowered.mixin' version '0.7-SNAPSHOT' apply(false)
 }
 
 subprojects {
@@ -68,8 +70,6 @@ subprojects {
                 "mod_id": mod_id,
                 "license": license,
                 "description": project.description,
-                "neoforge_version": neoforge_version,
-                "neoforge_loader_version_range": neoforge_loader_version_range,
                 "credits": credits,
                 "java_version": java_version
         ]
@@ -85,8 +85,7 @@ subprojects {
         def testmodProps = [
                 "version": version,
                 "license": license,
-                "forge_loader_version_range": forge_loader_version_range,
-                "neoforge_loader_version_range": neoforge_loader_version_range
+                "forge_loader_version_range": forge_loader_version_range
         ]
         inputs.properties(testmodProps)
         filesMatching(['fabric.mod.json', 'META-INF/mods.toml']) {

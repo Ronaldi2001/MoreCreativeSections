@@ -1,5 +1,6 @@
 package me.ronaldi2001.morecreativesections;
 
+import me.ronaldi2001.morecreativesections.gui.widgets.FoldArrow;
 import me.ronaldi2001.morecreativesections.config.SectionConfig;
 import me.ronaldi2001.morecreativesections.data.LoadedSections;
 import me.ronaldi2001.morecreativesections.gui.SectionTextures;
@@ -17,5 +18,6 @@ public final class ClientHooks {
         SectionConfig.sync(LoadedSections.all());
         // The textures may have been replaced.
         SectionTextures.clear();
+        FoldArrow.clear();
     }
 }

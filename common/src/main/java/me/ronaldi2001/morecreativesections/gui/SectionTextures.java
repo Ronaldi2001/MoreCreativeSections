@@ -2,6 +2,7 @@ package me.ronaldi2001.morecreativesections.gui;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.ronaldi2001.morecreativesections.Constants;
 import me.ronaldi2001.morecreativesections.config.AnimationMode;
@@ -12,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.util.PngInfo;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
@@ -160,18 +160,17 @@ public final class SectionTextures {
         if (resource.isEmpty()) {
             return Optional.empty();
         }
-        try (InputStream stream = resource.get().open()) {
+        try (InputStream stream = resource.get().open(); NativeImage image = NativeImage.read(stream)) {
             final Optional<Meta> meta = resource.get().metadata().getSection(Serializer.INSTANCE);
             if (meta.isEmpty()) {
                 return Optional.empty();
             }
-            final PngInfo image = PngInfo.fromStream(stream);
-            final int frameWidth = meta.get().width() > 0 ? meta.get().width() : image.width();
+            final int frameWidth = meta.get().width() > 0 ? meta.get().width() : image.getWidth();
             final int frameHeight = meta.get().height() > 0 ? meta.get().height() : frameWidth * key.height() / key.width();
-            if (frameWidth > image.width() || frameHeight <= 0 || frameHeight > image.height()) {
+            if (frameWidth > image.getWidth() || frameHeight <= 0 || frameHeight > image.getHeight()) {
                 throw new IOException("A frame of " + frameWidth + "x" + frameHeight + " does not fit the image");
             }
-            final int count = (image.width() / frameWidth) * (image.height() / frameHeight);
+            final int count = (image.getWidth() / frameWidth) * (image.getHeight() / frameHeight);
 
             final List<Frame> frames = new ArrayList<>();
             if (meta.get().frames().isEmpty()) {
@@ -192,7 +191,7 @@ public final class SectionTextures {
                 Constants.LOG.warn("The still_frame {} of {} is not one of its {} frames", stillIndex, key.texture(), count);
                 stillIndex = frames.get(0).index();
             }
-            return Optional.of(new Animation(image.width(), image.height(), frameWidth, frameHeight, List.copyOf(frames),
+            return Optional.of(new Animation(image.getWidth(), image.getHeight(), frameWidth, frameHeight, List.copyOf(frames),
                     frames.stream().mapToInt(Frame::time).sum(), meta.get().interpolate(), stillIndex,
                     millisUntil(frames, stillIndex)));
         } catch (IOException | RuntimeException e) {

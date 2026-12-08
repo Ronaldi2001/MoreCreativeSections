@@ -275,7 +275,7 @@ public class SectionLayout {
                     final int buttonX = x + ROW_WIDTH - BUTTON_WIDTH - BUTTON_INSET;
                     final int buttonY = y + (ROW_HEIGHT - BUTTON_HEIGHT) / 2;
                     RenderSystem.enableBlend();
-                    graphics.blitSprite(pointed ? BUTTON_HIGHLIGHTED : BUTTON, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
+                    Sprites.draw(graphics, pointed ? BUTTON_HIGHLIGHTED : BUTTON, buttonX, buttonY, BUTTON_WIDTH, BUTTON_HEIGHT);
                     ARROWS.computeIfAbsent(header.id(), unused -> new FoldArrow()).draw(graphics,
                             buttonX + BUTTON_WIDTH / 2.0F, buttonY + BUTTON_HEIGHT / 2.0F, !header.isCollapsed(), pointed,
                             ARROW_SCALE);
