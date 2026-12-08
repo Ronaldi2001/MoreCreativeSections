@@ -205,7 +205,8 @@ public class ButtonList extends ContainerObjectSelectionList<ButtonList.Row> {
     protected int getScrollbarPosition() {
 
         // The list's own scrollbar cannot be switched off, so it is put out of sight. Ours is drawn in renderDecorations.
-        return -10000;
+        // It has to be to the right, as vanilla only finds the row under the mouse when the mouse is left of it.
+        return 100000;
     }
 
     // Where a list's scrollbar goes: how far right of the rows, how far below the list's top, and how tall.
