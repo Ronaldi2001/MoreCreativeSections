@@ -121,6 +121,21 @@ jar {
 
 jar.finalizedBy('reobfJar')
 
+// NeoForge 1.20.1 runs the Forge jar, but CurseForge rejects an identical file, so this copy has one extra text file.
+tasks.register('neoforgeJar', Zip) {
+    dependsOn 'reobfJar'
+    from zipTree(tasks.named('jar').flatMap { it.archiveFile })
+    from(resources.text.fromString("${mod_name} - build for NeoForge 1.20.1.\n")) {
+        rename { 'NEOFORGE.txt' }
+    }
+    archiveFileName = "${mod_id}-neoforge-1.20.1-${version}.jar"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+}
+
+tasks.named('assemble') {
+    dependsOn 'neoforgeJar'
+}
+
 publishing {
     publications {
         mavenJava(MavenPublication) {
